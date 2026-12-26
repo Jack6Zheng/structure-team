@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>尾翼設計與分析報告</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222; }
+  h1 { font-size: 18pt; margin: 0 0 4px; }
+  h2 { font-size: 13.5pt; border-bottom: 2px solid #2e7d32; padding-bottom: 2px; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #999; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8f0e8; }
+  figure { margin: 8px 0 12px; page-break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #ccc; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 2px; }
+  .two { display: flex; gap: 8px; } .two figure { flex: 1; }
+  .meta { color: #555; font-size: 9.5pt; }
+  .box { border: 1px solid #c8a200; background: #fff8e1; padding: 6px 10px; margin: 8px 0; }
+  .ok { color: #1b5e20; font-weight: bold; } .warn { color: #b71c1c; font-weight: bold; }
+  sup { font-size: 7.5pt; } ol.src li { margin-bottom: 3px; font-size: 9.5pt; }
+  code { font-family: Consolas, monospace; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>尾翼設計與分析報告</h1>
+<div class="meta">未來的飛行員有個太空夢　3K 組　系統工程組　2026-11-16<br>
+提交對象：結構組審核。模型檔：<code>系統工程組\模擬與分析\未來的飛行員有個太空夢_火箭_尾翼最佳化_20261115.ork</code></div>
+
+<h2>摘要</h2>
+<p>本報告把尾翼從二審版本（根弦 300、梢弦 110、翼展 150 mm）改為根弦 200、梢弦 70、翼展 115 mm、後掠 90 mm，鋪層改為 26 層 [(−45/45)<sub>3</sub>/0<sub>3</sub>/90/0/90<sub>2</sub>]<sub>s</sub>。尺寸由窮舉法選出，鋪層由排列窮舉選出，最後用 Ansys MAPDL 驗算。</p>
+<table>
+<tr><th>項目</th><th>二審尾翼</th><th>新尾翼</th><th>規則門檻</th></tr>
+<tr><td>4 片尾翼重量</td><td>649 g</td><td>348 g（含翼根內延 12 mm）</td><td>—</td></tr>
+<tr><td>起飛總重</td><td>28.23 kg</td><td>27.92 kg</td><td>&lt; 28.5 kg</td></tr>
+<tr><td>靜穩定度（0.3 馬赫、無風）</td><td>3.13</td><td>2.27</td><td>&gt; 2.0（8.2.1.2）<sup>[1]</sup></td></tr>
+<tr><td>顫振安全係數（MAPDL 模態＋Pines 式）</td><td>1.75</td><td>3.30</td><td>&gt; 1.5（6.1.3）<sup>[1]</sup></td></tr>
+<tr><td>最大動壓下 Tsai-Wu 強度比</td><td>4.1</td><td>8.8</td><td>—</td></tr>
+</table>
+<div class="box"><b>請結構組重點確認：</b>（1）材料常數與強度值；（2）翼根實際固定方式（12 mm 嵌入、三固鎖環、M5 螺絲）對頻率的影響；（3）0° 方向定義；（4）製作上能否鋪出這個排列。第 8 節列出完整清單。</div>
+
+<h2>1. 範圍與依據</h2>
+<p>本報告涵蓋尾翼外形、鋪層、顫振與強度。回收系統、釋放機構與重量估計的修改另見修正紀錄<sup>[8]</sup>。引用的競賽條文都取自 2027 設計規範 V2<sup>[1]</sup>：</p>
+<table>
+<tr><th>條號</th><th>內容（摘錄）</th><th>頁</th></tr>
+<tr><td>6.1.3</td><td>尾翼顫振速度應大於火箭預期最大飛行速度 1.5 倍以上</td><td>13</td></tr>
+<tr><td>8.2.1.1</td><td>2 m/s 側風下，從發射到首次回收部署保持至少 1.5 倍箭身直徑動態穩定性</td><td>15</td></tr>
+<tr><td>8.2.1.2</td><td>或以 OpenRocket 等軟體設計 0.3 馬赫以下、無側風時至少 2 倍穩定性，Cg 含未燃燒推進劑</td><td>15</td></tr>
+<tr><td>8.2.2</td><td>離架穩定性小於 4 倍、飛行中動態穩定性小於 6 倍</td><td>15</td></tr>
+</table>
+<p>8.2.1.1 與 8.2.1.2 為二擇一。團隊需求 SYS.7 已在 2026-11-11 定為採用 8.2.1.2<sup>[9]</sup>。</p>
+
+<h2>2. 流程概覽</h2>
+<ol>
+<li>用 OpenRocket 算 11 組尾翼尺寸的穩定度與重量，以此校正 Barrowman 式快速模型<sup>[3][4]</sup>。</li>
+<li>用快速模型窮舉 894,600 組尺寸，篩出穩定度與顫振條件都滿足的組合，再回 OpenRocket 驗證。</li>
+<li>用古典層板理論<sup>[6]</sup>與板殼有限元素窮舉 1,201,200 種 26 層對稱排列。</li>
+<li>用 Ansys MAPDL<sup>[10]</sup> 建層狀殼模型，先以二審尾翼對照二審 ACP 結果<sup>[2]</sup>，再算新尾翼的模態、顫振與強度。</li>
+<li>新尾翼寫入 OpenRocket 模型，重跑 0、2、4 m/s 三組飛行模擬。</li>
+</ol>
+
+<h2>3. 尾翼尺寸窮舉</h2>
+<h3>3.1 快速模型與校正</h3>
+<p>尾翼法向力係數與壓力中心用 Barrowman 公式<sup>[3]</sup>，箭體其餘部分的法向力與壓力中心、重心當作未知數，用 OpenRocket<sup>[4]</sup> 的 11 組結果最小平方擬合。擬合後穩定度最大誤差 0.003 倍箭徑，尾翼重量誤差 2 g 以內。窮舉後再挑 4 組回 OpenRocket 實算，穩定度誤差 0.03 倍箭徑以內。</p>
+<h3>3.2 範圍與條件</h3>
+<table>
+<tr><th>變數</th><th>範圍</th><th>步距</th></tr>
+<tr><td>根弦</td><td>100–300 mm</td><td>10 mm</td></tr>
+<tr><td>梢弦</td><td>30 mm 到根弦</td><td>10 mm</td></tr>
+<tr><td>翼展</td><td>80–200 mm</td><td>5 mm</td></tr>
+<tr><td>後掠</td><td>0 到梢部後緣與根部後緣對齊</td><td>10 mm</td></tr>
+<tr><td>層數</td><td>18–26 層</td><td>1 層</td></tr>
+</table>
+<p>條件：靜穩定度 2.3–4.0（規則下限 2.0，另留 0.3 餘裕）；NACA TN 4197 顫振式<sup>[5]</sup>相對現行尾翼不得變差。目標：4 片尾翼最輕。</p>
+<h3>3.3 結果</h3>
+<p>最輕解都落在根弦下限。使用者依翼根固定需求定根弦至少 200 mm；梢弦取 70 mm 以上避免尖梢；維持 26 層。在此條件下最輕解為根弦 200、梢弦 70、翼展 115、後掠 90 mm，OpenRocket 實算尾翼 339 g、穩定度 2.31。網格加密一倍答案不變。</p>
+<figure><img src="img/fig_exhaustive.png"><figcaption>圖 1　窮舉結果（根弦 ≥ 200 mm、26 層）：每點一組尺寸。綠底為穩定度 2.3–4.0，星號為採用尺寸。</figcaption></figure>
+<figure><img src="img/fig_planform.png"><figcaption>圖 2　二審尾翼與新尾翼平面形狀（同比例，後緣對齊箭尾）</figcaption></figure>
+<table>
+<tr><th>根弦 200 mm 的候選</th><th>尾翼重</th><th>穩定度</th><th>NACA 顫振（相對）</th></tr>
+<tr><td>梢 70、展 115、掠 90，26 層（採用）</td><td>338 g</td><td>2.30</td><td>×1.50</td></tr>
+<tr><td>梢 50、展 120、掠 50，26 層</td><td>328 g</td><td>2.33</td><td>×1.33</td></tr>
+<tr><td>梢 70、展 115、掠 80，20 層</td><td>260 g</td><td>2.31</td><td>×1.01</td></tr>
+</table>
+<p>後續使用者把尾翼後緣改為與箭尾齊平（原本超出 3 mm），翼根往內延伸 12 mm（模型 tab 高 12 mm）。最終模型尾翼 348 g，靜穩定度 2.27。</p>
+
+<h2>4. 鋪層排列窮舉</h2>
+<p>二審鋪層為 T300 單向預浸布 26 層 [(0/45/90/−45)<sub>3</sub>/0]<sub>s</sub>，0° 為翼展方向<sup>[2]</sup>。本報告的 0° 定義為垂直箭身軸線、由翼根指向翼梢；尾翼有後掠，若製作時 0° 沿前緣或中弦線，需重算。</p>
+<ul>
+<li>方法：古典層板理論<sup>[6]</sup>算彎曲剛性矩陣 D，代入異向性 Kirchhoff 板（Morley 元素，scikit-fem<sup>[11]</sup>），翼根固定，求一階彎曲與扭轉頻率。程式先以懸臂方板對照 Leissa 解析解<sup>[7]</sup>，頻率參數 3.470／8.501 對 3.471／8.507。</li>
+<li>範圍：26 層對稱，半邊 0°×4、+45°×3、−45°×3、90°×3，共 1,201,200 種。</li>
+<li>條件：同角度連續不超過 4 層；彎扭耦合 |D16|、|D26| 不超過二審鋪層。符合者 521,560 種。</li>
+<li>指標：Pines 式顫振速度<sup>[12]</sup>，正比於 扭轉頻率 × √(1 −（彎曲頻率 ÷ 扭轉頻率）²)。</li>
+</ul>
+<p>最佳排列是 ±45° 交替放在最外六層、0° 往內移，重量不變，顫振速度提高約 12%，代價是翼展方向彎曲剛性降約 10%。由外往內完整順序：−45／45／−45／45／−45／45／0／0／0／90／0／90／90 ‖ 90／90／0／90／0／0／0／45／−45／45／−45／45／−45（‖ 為中面）。</p>
+<figure><img src="img/fig_layup.png" style="max-width:80%"><figcaption>圖 3　二審鋪層與採用鋪層</figcaption></figure>
+
+<h2>5. Ansys MAPDL 驗算</h2>
+<h3>5.1 模型</h3>
+<table>
+<tr><th>項目</th><th>設定</th></tr>
+<tr><td>軟體</td><td>Ansys Student 2026 R1，MAPDL 批次模式<sup>[10]</sup></td></tr>
+<tr><td>元素</td><td>SHELL181 層狀殼，每層 0.120 mm，元素邊長 3 mm，局部座標使層角 0° 沿翼展</td></tr>
+<tr><td>材料剛性</td><td>E1 135 GPa、E2 10 GPa、G12 5 GPa、ν12 0.30、密度 1,600 kg/m³（T300 環氧單向典型值，待結構組確認）</td></tr>
+<tr><td>材料強度</td><td>Xt 1,500、Xc 1,500、Yt 40、Yc 246、S 68 MPa（T300/5208<sup>[13]</sup>）</td></tr>
+<tr><td>邊界</td><td>翼根邊完全固定（未模擬嵌入段、固鎖環與螺絲）</td></tr>
+<tr><td>分析</td><td>模態前 6 階；靜力：最大動壓約 50 kPa、攻角 5°，翼面均布壓力 11.2 kPa</td></tr>
+</table>
+<figure><img src="img/ansys_new_mesh.png" style="max-width:70%"><figcaption>圖 4　新尾翼網格（MAPDL，翼根在下緣）</figcaption></figure>
+
+<h3>5.2 對照二審 ACP</h3>
+<p>以二審尾翼與二審鋪層建模，MAPDL 算出彎曲 162.3 Hz、扭轉 367.8 Hz，和第 4 節的開源模型（162.7／370.6 Hz）幾乎相同。二審 ACP 為 141.59／349.09 Hz<sup>[2]</sup>，本模型分別高 15% 與 5%，原因推測是二審採用的材料常數或邊界不同。以下顫振計算把頻率按二審結果校正（彎曲 ×0.873、扭轉 ×0.949），使比較基準一致。</p>
+<div class="two">
+<figure><img src="img/ansys_val_mode1.png"><figcaption>圖 5　二審尾翼一階彎曲（162.3 Hz）</figcaption></figure>
+<figure><img src="img/ansys_val_mode2.png"><figcaption>圖 6　二審尾翼一階扭轉（367.8 Hz）</figcaption></figure>
+</div>
+
+<h3>5.3 新尾翼結果</h3>
+<table>
+<tr><th>組合</th><th>校正後彎曲／扭轉</th><th>顫振速度</th><th>安全係數</th></tr>
+<tr><td>二審尾翼＋二審鋪層</td><td>142／349 Hz</td><td>524 m/s</td><td>1.75</td></tr>
+<tr><td>新尾翼＋二審鋪層</td><td>268／717 Hz</td><td>881 m/s</td><td>2.95</td></tr>
+<tr><td>新尾翼＋新鋪層（採用）</td><td>241／784 Hz</td><td>988 m/s</td><td class="ok">3.30</td></tr>
+</table>
+<p>安全係數 = 顫振速度 ÷ 最大飛行速度 299 m/s（0.89 馬赫，OpenRocket）。顫振速度用 Pines 式二自由度簡化：取 75% 翼展斷面，彈性軸與重心在弦長中點，空氣密度取海平面 1.225 kg/m³。另以 NACA TN 4197<sup>[5]</sup> 估算（等效剪力模數 19.2 GPa）：二審尾翼 436 m/s（1.46），新尾翼 656 m/s（2.19）。</p>
+<div class="two">
+<figure><img src="img/ansys_new_mode1.png"><figcaption>圖 7　新尾翼一階彎曲（275.7 Hz，未校正）</figcaption></figure>
+<figure><img src="img/ansys_new_mode2.png"><figcaption>圖 8　新尾翼一階扭轉（825.6 Hz，未校正）</figcaption></figure>
+</div>
+<figure><img src="img/ansys_new_mode2_iso.png" style="max-width:70%"><figcaption>圖 9　新尾翼一階扭轉立體視角</figcaption></figure>
+<table>
+<tr><th>組合</th><th>翼梢位移</th><th>Tsai-Wu 強度比</th><th>最危險處</th></tr>
+<tr><td>二審尾翼＋二審鋪層</td><td>3.90 mm</td><td>4.1</td><td>第 3 層（90°）橫向應力</td></tr>
+<tr><td>新尾翼＋二審鋪層</td><td>1.04 mm</td><td>9.3</td><td>第 3 層（90°）橫向應力</td></tr>
+<tr><td>新尾翼＋新鋪層（採用）</td><td>1.29 mm</td><td>8.8</td><td>第 1 層（−45°）</td></tr>
+</table>
+<p>Tsai-Wu 強度比<sup>[14]</sup>：載重放大到此倍數才出現第一層破壞。</p>
+<div class="two">
+<figure><img src="img/ansys_new_static_uz.png"><figcaption>圖 10　新尾翼靜力位移（最大 1.29 mm）</figcaption></figure>
+<figure><img src="img/ansys_new_layer1_s11.png"><figcaption>圖 11　第 1 層纖維方向應力（最大 39 MPa，在翼根）</figcaption></figure>
+</div>
+
+<h2>6. 飛行性能與穩定度（OpenRocket）</h2>
+<table>
+<tr><th>項目</th><th>0 m/s 風</th><th>2 m/s 風</th><th>4 m/s 風</th></tr>
+<tr><td>最高點</td><td>3,159 m</td><td>3,106 m</td><td>3,058 m</td></tr>
+<tr><td>阻力傘打開速度</td><td>27.6 m/s</td><td>34.8 m/s</td><td>39.3 m/s</td></tr>
+<tr><td>離架速度</td><td>16.9 m/s</td><td>16.9 m/s</td><td>16.9 m/s</td></tr>
+</table>
+<p>靜穩定度 2.27（8.2.1.2 要求 &gt; 2.0）。2 m/s 側風下，剛離架時攻角約 7°，動態穩定度降到約 1.2，0.16 秒後回到 1.5 以上（此數據為尾翼前移 3 mm 之前的模擬）；8.2.1.1 與 8.2.1.2 擇一即可，本設計依 8.2.1.2。飛行中最大穩定度約 4.3，低於 8.2.2 的 6 倍。</p>
+
+<h2>7. 假設與限制</h2>
+<table>
+<tr><th>假設</th><th>對結果的影響</th><th>方向</th></tr>
+<tr><td>翼根完全固定</td><td>實際固定較軟，頻率與顫振速度會更低；翼梢位移會更大</td><td class="warn">不保守</td></tr>
+<tr><td>翼根完全固定（應力）</td><td>固定端尖角有應力集中，強度比偏低，但數值隨網格變化</td><td>大致保守</td></tr>
+<tr><td>固定部位未建模</td><td>嵌入段剪力、螺絲孔擠壓、固鎖環強度都沒有算</td><td class="warn">未涵蓋</td></tr>
+<tr><td>Pines 簡化式</td><td>沒有做氣動彈性耦合（p-k 法或流固耦合）</td><td>不確定</td></tr>
+<tr><td>材料常數</td><td>剛性為典型值，強度取 T300/5208；與二審 ACP 頻率差 5–15%</td><td>不確定</td></tr>
+<tr><td>均布壓力 11.2 kPa</td><td>以最大動壓、攻角 5° 估算，未考慮陣風與壓力中心位置</td><td>不確定</td></tr>
+</table>
+<p>若翼根柔性使扭轉頻率降低 20–30%，顫振安全係數估計約 2.3–2.6，仍高於 1.5，需實算確認。</p>
+
+<h2>8. 請結構組審核的項目</h2>
+<ol>
+<li>材料：T300 預浸布的 E1、E2、G12、ν12 與強度值，是否與實際使用的材料一致；二審 ACP 用的數值為何。</li>
+<li>翼根固定：12 mm 嵌入、上中下三固鎖環、M5 螺絲的實際尺寸，以及嵌入段剪力、孔擠壓、固鎖環強度。</li>
+<li>0° 方向：垂直箭身軸線，或沿前緣、中弦線。</li>
+<li>鋪層製作：中面附近 4 層連續 90° 是否可接受；外層 ±45° 交替是否可施工。</li>
+<li>是否需要以 ACP 依相同鋪層重建、加入翼根固定結構重算，或做衝擊錘試驗量測實際頻率。</li>
+<li>強度工況：攻角 5°、最大動壓 50 kPa 是否足夠保守。</li>
+</ol>
+
+<h2>9. 來源</h2>
+<ol class="src">
+<li>國家太空中心，《附件03_2027 台灣盃火箭競賽 火箭設計規範 V2》，第 9、13、15 頁（4.2.3、6.1.3、8.2.1.1、8.2.1.2、8.2.2）。檔案：<code>火箭競賽\TASA官方資料\00_競賽規則與官方附件\附件03_2027_台灣盃火箭競賽_火箭設計規範_V2.pdf</code>。</li>
+<li>本隊，《未來飛行員有個太空夢 二次審查報告》，2026-05-14，第 41 頁（尾翼尺寸與鋪層）、第 45–50 頁（ACP 模態 141.59／349.09 Hz、Pines 判據、1.5 倍安全係數）。檔案：<code>系統工程組\參賽文件\未來飛行員有個太空夢_二次審查報告_20260514.pdf</code>。</li>
+<li>Barrowman, J. S., <i>The Practical Calculation of the Aerodynamic Characteristics of Slender Finned Vehicles</i>, M.S. thesis, Catholic University of America, 1967.</li>
+<li>OpenRocket（openrocket.info），本報告使用 26.xx 開發版經 MCP 介面執行；Niskanen, S., <i>Development of an Open Source Model Rocket Simulation Software</i>, M.Sc. thesis, Helsinki University of Technology, 2009。</li>
+<li>Martin, D. J., <i>Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles</i>, NACA TN 4197, 1958.</li>
+<li>Jones, R. M., <i>Mechanics of Composite Materials</i>, 2nd ed., Taylor &amp; Francis, 1999（古典層板理論）。</li>
+<li>Leissa, A. W., <i>Vibration of Plates</i>, NASA SP-160, 1969（懸臂方板頻率參數）。</li>
+<li>本隊，《火箭模型修正紀錄》2026-11-15。檔案：<code>系統工程組\模擬與分析\未來的飛行員有個太空夢_火箭_釋放機構修正_20261115.md</code>。</li>
+<li>本隊，《需求矩陣》2026-11-11，SYS.7。檔案：<code>系統工程組\二審準備\需求矩陣_20261111.xlsx</code>。</li>
+<li>Ansys Inc., <i>Ansys Mechanical APDL Element Reference</i>（SHELL181）, Release 2026 R1。</li>
+<li>Gustafsson, T., McBain, G. D., "scikit-fem: A Python package for finite element assembly", <i>Journal of Open Source Software</i>, 5(52), 2369, 2020.</li>
+<li>Pines, S., "An Elementary Explanation of the Flutter Mechanism", <i>Proceedings of the National Specialists Meeting on Dynamics and Aeroelasticity</i>, Institute of the Aeronautical Sciences, 1958.</li>
+<li>Tsai, S. W., Hahn, H. T., <i>Introduction to Composite Materials</i>, Technomic, 1980（T300/5208 強度值）。</li>
+<li>Tsai, S. W., Wu, E. M., "A General Theory of Strength for Anisotropic Materials", <i>Journal of Composite Materials</i>, 5(1), 58–80, 1971.</li>
+</ol>
+
+<h2>附錄　檔案位置</h2>
+<table>
+<tr><th>內容</th><th>位置（雲端 火箭競賽\系統工程組\模擬與分析\）</th></tr>
+<tr><td>OpenRocket 模型（尾翼版）</td><td><code>未來的飛行員有個太空夢_火箭_尾翼最佳化_20261115.ork</code></td></tr>
+<tr><td>開源模態、顫振、鋪層程式</td><td><code>尾翼模態估算_20261115\</code></td></tr>
+<tr><td>MAPDL 輸入、結果、後處理</td><td><code>尾翼ANSYS分析_20261116\</code></td></tr>
+
+</table>
+<p>本報告與圖檔位於雲端 <code>火箭競賽\結構組\尾翼設計與分析報告_20261116\</code>。</p>
+
+</body>
+</html>

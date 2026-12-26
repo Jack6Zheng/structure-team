@@ -1,0 +1,1 @@
+{"params": {"WR": 6, "TH": 35, "RIN": 46, "PH": 40, "TT": 3, "FR": 8, "PADL": 39, "PADW": 18, "RC": 2.5, "TF": 0.001, "THICK": "conn", "TC": 12, "NOOPEN": 1}, "result": {"mass_g": 77.5, "vm_max": 199.7, "vm_p995": 195.7, "tau": 8.93, "ok": true}}

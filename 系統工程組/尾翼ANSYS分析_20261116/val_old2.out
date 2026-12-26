@@ -1,0 +1,2679 @@
+
+ Ansys Mechanical Enterprise Academic Student      
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2026 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright (c) 2026 Synopsys, Inc. and ANSYS, Inc.           *
+ * All rights reserved.                                        *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2026 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2026 R1 
+ Discovery (full install) 2026 R1
+ Core WB Files 2026 R1   
+ optiSLang Core UI 2026 R1   
+ CFX (includes CFD-Post) 2026 R1 
+ Chemkin 2026 R1 
+ EnSight 2026 R1 
+ FENSAP-ICE 2026 R1  
+ Fluent (includes CFD-Post) 2026 R1  
+ Polyflow (includes CFD-Post) 2026 R1
+ Forte (includes EnSight) 2026 R1
+ Rocky 2026 R1   
+ TurboGrid 2026 R1   
+ ACIS Geometry Interface 2026 R1 
+ AutoCAD Geometry Interface 2026 R1  
+ Catia, Version 4 Geometry Interface 2026 R1 
+ Catia, Version 5 Geometry Interface 2026 R1 
+ Catia, Version 6 Geometry Interface 2026 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2026 R1
+ Creo Parametric Geometry Interface 2026 R1  
+ Inventor Geometry Interface 2026 R1 
+ JTOpen Geometry Interface 2026 R1   
+ NX Geometry Interface 2026 R1   
+ Parasolid Geometry Interface  2026 R1   
+ Solid Edge Geometry Interface 2026 R1   
+ SOLIDWORKS Geometry Interface 2026 R1   
+ Speos 2026 R1   
+ SpaceClaim 2026 R1  
+ Speos RPC 2026 R1   
+ Zemax OpticStudio 2026 R1   
+ Dynamic Reporting 2026 R1   
+ Aqwa 2026 R1
+ Autodyn 2026 R1 
+ Material Calibration App 2026 R1
+ Mechanical Products 2026 R1 
+ Motion 2026 R1  
+ Academic Student 2026 R1
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = val_old2                                                                                                                                                                                                                                                
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+       2 PARALLEL PROCESSES REQUESTED WITH SINGLE THREAD PER PROCESS
+    TOTAL OF     2 CORES REQUESTED
+  INPUT FILE NAME              = C:\Users\user\AppData\Local\Temp\claude\9bd19b2ad645d528\bbe4fed9-2eda-4105-85cb-6201fd1e9125\scratchpad\ansys\val_old2.inp
+  OUTPUT FILE NAME             = C:\Users\user\AppData\Local\Temp\claude\9bd19b2ad645d528\bbe4fed9-2eda-4105-85cb-6201fd1e9125\scratchpad\ansys\val_old2.out
+  INITIAL DIRECTORY = C:\Users\user\AppData\Local\Temp\claude\9bd19b2ad645d528\bbe4fed9-2eda-4105-85cb-6201fd1e9125\scratchpad\ansys
+
+ RELEASE= 2026 R1              BUILD= 26.1      UP20260202   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=val_old2_0  10:23:07  NOV 16, 2026  Elapsed Time=       0.094
+
+     1  /TITLE,val_old2 
+     2  /PREP7  
+     3  ET,1,SHELL181   
+     4  KEYOPT,1,3,2
+     5  KEYOPT,1,8,2
+     6  MP,EX,1,135e9   
+     7  MP,EY,1,10e9
+     8  MP,EZ,1,10e9
+     9  MP,PRXY,1,0.30  
+    10  MP,PRYZ,1,0.40  
+    11  MP,PRXZ,1,0.30  
+    12  MP,GXY,1,5.0e9  
+    13  MP,GYZ,1,3.6e9  
+    14  MP,GXZ,1,5.0e9  
+    15  MP,DENS,1,1600  
+    16  SECTYPE,1,SHELL 
+    17  SECDATA,1.203846e-04,1,0,3  
+    18  SECDATA,1.203846e-04,1,45,3 
+    19  SECDATA,1.203846e-04,1,90,3 
+    20  SECDATA,1.203846e-04,1,-45,3
+    21  SECDATA,1.203846e-04,1,0,3  
+    22  SECDATA,1.203846e-04,1,45,3 
+    23  SECDATA,1.203846e-04,1,90,3 
+    24  SECDATA,1.203846e-04,1,-45,3
+    25  SECDATA,1.203846e-04,1,0,3  
+    26  SECDATA,1.203846e-04,1,45,3 
+    27  SECDATA,1.203846e-04,1,90,3 
+    28  SECDATA,1.203846e-04,1,-45,3
+    29  SECDATA,1.203846e-04,1,0,3  
+    30  SECDATA,1.203846e-04,1,0,3  
+    31  SECDATA,1.203846e-04,1,-45,3
+    32  SECDATA,1.203846e-04,1,90,3 
+    33  SECDATA,1.203846e-04,1,45,3 
+    34  SECDATA,1.203846e-04,1,0,3  
+    35  SECDATA,1.203846e-04,1,-45,3
+    36  SECDATA,1.203846e-04,1,90,3 
+    37  SECDATA,1.203846e-04,1,45,3 
+    38  SECDATA,1.203846e-04,1,0,3  
+    39  SECDATA,1.203846e-04,1,-45,3
+    40  SECDATA,1.203846e-04,1,90,3 
+    41  SECDATA,1.203846e-04,1,45,3 
+    42  SECDATA,1.203846e-04,1,0,3  
+    43  LOCAL,11,0,0,0,0,90 
+    44  CSYS,0  
+    45  K,1,0,0 
+    46  K,2,0.3,0   
+    47  K,3,0.303,0.15  
+    48  K,4,0.193,0.15  
+    49  A,1,2,3,4   
+    50  ESYS,11 
+    51  SECNUM,1
+    52  ESIZE,0.003 
+    53  AMESH,ALL   
+    54  LSEL,S,LOC,Y,0  
+    55  NSLL,S,1
+    56  D,ALL,ALL,0 
+    57  ALLSEL,ALL  
+    58  FINISH  
+    59  /SOLU   
+    60  ANTYPE,MODAL
+    61  MODOPT,LANB,6   
+    62  MXPAND,6
+    63  SOLVE   
+    64  FINISH  
+    65  /POST1  
+    66  *DIM,FRQ,ARRAY,6
+    67  *DO,I,1,6   
+    68  *GET,FRQ(I),MODE,I,FREQ 
+    69  *ENDDO  
+    70  *CFOPEN,val_old2_freq,csv   
+    71  *VWRITE,FRQ(1)  
+    72  (F14.4) 
+    73  *CFCLOS 
+    74  SET,FIRST   
+    75  NSEL,S,LOC,Y,0.15   
+    76  *GET,NTIP,NODE,0,COUNT  
+    77  ALLSEL  
+    78  FINISH  
+    79  /SOLU   
+    80  ANTYPE,STATIC   
+    81  SFA,1,,PRES,11200.0 
+    82  SOLVE   
+    83  FINISH  
+    84  /POST1  
+    85  SET,LAST
+    86  NSORT,U,Z   
+    87  *GET,UZMAX,SORT,0,MAX   
+    88  *GET,UZMIN,SORT,0,MIN   
+    89  NUSORT  
+    90  *GET,NE,ELEM,0,COUNT
+    91  *DIM,SX,ARRAY,NE
+    92  *DIM,SY,ARRAY,NE
+    93  *DIM,SXY,ARRAY,NE   
+    94  RSYS,LSYS   
+    95  *CFOPEN,val_old2_stress,csv 
+    96  *VWRITE,UZMAX,UZMIN 
+    97  (E14.6,',',E14.6)   
+    98  LAYER,1 
+    99  SHELL,TOP   
+   100  ETABLE,EX_,S,X  
+   101  ETABLE,EY_,S,Y  
+   102  ETABLE,EXY_,S,XY
+   103  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   104  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   105  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   106  *VWRITE,1,1 
+   107  ('L',F4.0,',',F3.0) 
+   108  *VWRITE,SX(1),SY(1),SXY(1)  
+   109  (E13.5,',',E13.5,',',E13.5) 
+   110  LAYER,1 
+   111  SHELL,BOT   
+   112  ETABLE,EX_,S,X  
+   113  ETABLE,EY_,S,Y  
+   114  ETABLE,EXY_,S,XY
+   115  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   116  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   117  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   118  *VWRITE,1,0 
+   119  ('L',F4.0,',',F3.0) 
+   120  *VWRITE,SX(1),SY(1),SXY(1)  
+   121  (E13.5,',',E13.5,',',E13.5) 
+   122  LAYER,2 
+   123  SHELL,TOP   
+   124  ETABLE,EX_,S,X  
+   125  ETABLE,EY_,S,Y  
+   126  ETABLE,EXY_,S,XY
+   127  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   128  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   129  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   130  *VWRITE,2,1 
+   131  ('L',F4.0,',',F3.0) 
+   132  *VWRITE,SX(1),SY(1),SXY(1)  
+   133  (E13.5,',',E13.5,',',E13.5) 
+   134  LAYER,2 
+   135  SHELL,BOT   
+   136  ETABLE,EX_,S,X  
+   137  ETABLE,EY_,S,Y  
+   138  ETABLE,EXY_,S,XY
+   139  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   140  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   141  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   142  *VWRITE,2,0 
+   143  ('L',F4.0,',',F3.0) 
+   144  *VWRITE,SX(1),SY(1),SXY(1)  
+   145  (E13.5,',',E13.5,',',E13.5) 
+   146  LAYER,3 
+   147  SHELL,TOP   
+   148  ETABLE,EX_,S,X  
+   149  ETABLE,EY_,S,Y  
+   150  ETABLE,EXY_,S,XY
+   151  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   152  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   153  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   154  *VWRITE,3,1 
+   155  ('L',F4.0,',',F3.0) 
+   156  *VWRITE,SX(1),SY(1),SXY(1)  
+   157  (E13.5,',',E13.5,',',E13.5) 
+   158  LAYER,3 
+   159  SHELL,BOT   
+   160  ETABLE,EX_,S,X  
+   161  ETABLE,EY_,S,Y  
+   162  ETABLE,EXY_,S,XY
+   163  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   164  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   165  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   166  *VWRITE,3,0 
+   167  ('L',F4.0,',',F3.0) 
+   168  *VWRITE,SX(1),SY(1),SXY(1)  
+   169  (E13.5,',',E13.5,',',E13.5) 
+   170  LAYER,4 
+   171  SHELL,TOP   
+   172  ETABLE,EX_,S,X  
+   173  ETABLE,EY_,S,Y  
+   174  ETABLE,EXY_,S,XY
+   175  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   176  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   177  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   178  *VWRITE,4,1 
+   179  ('L',F4.0,',',F3.0) 
+   180  *VWRITE,SX(1),SY(1),SXY(1)  
+   181  (E13.5,',',E13.5,',',E13.5) 
+   182  LAYER,4 
+   183  SHELL,BOT   
+   184  ETABLE,EX_,S,X  
+   185  ETABLE,EY_,S,Y  
+   186  ETABLE,EXY_,S,XY
+   187  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   188  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   189  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   190  *VWRITE,4,0 
+   191  ('L',F4.0,',',F3.0) 
+   192  *VWRITE,SX(1),SY(1),SXY(1)  
+   193  (E13.5,',',E13.5,',',E13.5) 
+   194  LAYER,5 
+   195  SHELL,TOP   
+   196  ETABLE,EX_,S,X  
+   197  ETABLE,EY_,S,Y  
+   198  ETABLE,EXY_,S,XY
+   199  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   200  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   201  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   202  *VWRITE,5,1 
+   203  ('L',F4.0,',',F3.0) 
+   204  *VWRITE,SX(1),SY(1),SXY(1)  
+   205  (E13.5,',',E13.5,',',E13.5) 
+   206  LAYER,5 
+   207  SHELL,BOT   
+   208  ETABLE,EX_,S,X  
+   209  ETABLE,EY_,S,Y  
+   210  ETABLE,EXY_,S,XY
+   211  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   212  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   213  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   214  *VWRITE,5,0 
+   215  ('L',F4.0,',',F3.0) 
+   216  *VWRITE,SX(1),SY(1),SXY(1)  
+   217  (E13.5,',',E13.5,',',E13.5) 
+   218  LAYER,6 
+   219  SHELL,TOP   
+   220  ETABLE,EX_,S,X  
+   221  ETABLE,EY_,S,Y  
+   222  ETABLE,EXY_,S,XY
+   223  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   224  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   225  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   226  *VWRITE,6,1 
+   227  ('L',F4.0,',',F3.0) 
+   228  *VWRITE,SX(1),SY(1),SXY(1)  
+   229  (E13.5,',',E13.5,',',E13.5) 
+   230  LAYER,6 
+   231  SHELL,BOT   
+   232  ETABLE,EX_,S,X  
+   233  ETABLE,EY_,S,Y  
+   234  ETABLE,EXY_,S,XY
+   235  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   236  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   237  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   238  *VWRITE,6,0 
+   239  ('L',F4.0,',',F3.0) 
+   240  *VWRITE,SX(1),SY(1),SXY(1)  
+   241  (E13.5,',',E13.5,',',E13.5) 
+   242  LAYER,7 
+   243  SHELL,TOP   
+   244  ETABLE,EX_,S,X  
+   245  ETABLE,EY_,S,Y  
+   246  ETABLE,EXY_,S,XY
+   247  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   248  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   249  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   250  *VWRITE,7,1 
+   251  ('L',F4.0,',',F3.0) 
+   252  *VWRITE,SX(1),SY(1),SXY(1)  
+   253  (E13.5,',',E13.5,',',E13.5) 
+   254  LAYER,7 
+   255  SHELL,BOT   
+   256  ETABLE,EX_,S,X  
+   257  ETABLE,EY_,S,Y  
+   258  ETABLE,EXY_,S,XY
+   259  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   260  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   261  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   262  *VWRITE,7,0 
+   263  ('L',F4.0,',',F3.0) 
+   264  *VWRITE,SX(1),SY(1),SXY(1)  
+   265  (E13.5,',',E13.5,',',E13.5) 
+   266  LAYER,8 
+   267  SHELL,TOP   
+   268  ETABLE,EX_,S,X  
+   269  ETABLE,EY_,S,Y  
+   270  ETABLE,EXY_,S,XY
+   271  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   272  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   273  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   274  *VWRITE,8,1 
+   275  ('L',F4.0,',',F3.0) 
+   276  *VWRITE,SX(1),SY(1),SXY(1)  
+   277  (E13.5,',',E13.5,',',E13.5) 
+   278  LAYER,8 
+   279  SHELL,BOT   
+   280  ETABLE,EX_,S,X  
+   281  ETABLE,EY_,S,Y  
+   282  ETABLE,EXY_,S,XY
+   283  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   284  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   285  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   286  *VWRITE,8,0 
+   287  ('L',F4.0,',',F3.0) 
+   288  *VWRITE,SX(1),SY(1),SXY(1)  
+   289  (E13.5,',',E13.5,',',E13.5) 
+   290  LAYER,9 
+   291  SHELL,TOP   
+   292  ETABLE,EX_,S,X  
+   293  ETABLE,EY_,S,Y  
+   294  ETABLE,EXY_,S,XY
+   295  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   296  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   297  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   298  *VWRITE,9,1 
+   299  ('L',F4.0,',',F3.0) 
+   300  *VWRITE,SX(1),SY(1),SXY(1)  
+   301  (E13.5,',',E13.5,',',E13.5) 
+   302  LAYER,9 
+   303  SHELL,BOT   
+   304  ETABLE,EX_,S,X  
+   305  ETABLE,EY_,S,Y  
+   306  ETABLE,EXY_,S,XY
+   307  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   308  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   309  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   310  *VWRITE,9,0 
+   311  ('L',F4.0,',',F3.0) 
+   312  *VWRITE,SX(1),SY(1),SXY(1)  
+   313  (E13.5,',',E13.5,',',E13.5) 
+   314  LAYER,10
+   315  SHELL,TOP   
+   316  ETABLE,EX_,S,X  
+   317  ETABLE,EY_,S,Y  
+   318  ETABLE,EXY_,S,XY
+   319  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   320  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   321  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   322  *VWRITE,10,1
+   323  ('L',F4.0,',',F3.0) 
+   324  *VWRITE,SX(1),SY(1),SXY(1)  
+   325  (E13.5,',',E13.5,',',E13.5) 
+   326  LAYER,10
+   327  SHELL,BOT   
+   328  ETABLE,EX_,S,X  
+   329  ETABLE,EY_,S,Y  
+   330  ETABLE,EXY_,S,XY
+   331  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   332  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   333  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   334  *VWRITE,10,0
+   335  ('L',F4.0,',',F3.0) 
+   336  *VWRITE,SX(1),SY(1),SXY(1)  
+   337  (E13.5,',',E13.5,',',E13.5) 
+   338  LAYER,11
+   339  SHELL,TOP   
+   340  ETABLE,EX_,S,X  
+   341  ETABLE,EY_,S,Y  
+   342  ETABLE,EXY_,S,XY
+   343  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   344  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   345  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   346  *VWRITE,11,1
+   347  ('L',F4.0,',',F3.0) 
+   348  *VWRITE,SX(1),SY(1),SXY(1)  
+   349  (E13.5,',',E13.5,',',E13.5) 
+   350  LAYER,11
+   351  SHELL,BOT   
+   352  ETABLE,EX_,S,X  
+   353  ETABLE,EY_,S,Y  
+   354  ETABLE,EXY_,S,XY
+   355  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   356  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   357  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   358  *VWRITE,11,0
+   359  ('L',F4.0,',',F3.0) 
+   360  *VWRITE,SX(1),SY(1),SXY(1)  
+   361  (E13.5,',',E13.5,',',E13.5) 
+   362  LAYER,12
+   363  SHELL,TOP   
+   364  ETABLE,EX_,S,X  
+   365  ETABLE,EY_,S,Y  
+   366  ETABLE,EXY_,S,XY
+   367  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   368  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   369  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   370  *VWRITE,12,1
+   371  ('L',F4.0,',',F3.0) 
+   372  *VWRITE,SX(1),SY(1),SXY(1)  
+   373  (E13.5,',',E13.5,',',E13.5) 
+   374  LAYER,12
+   375  SHELL,BOT   
+   376  ETABLE,EX_,S,X  
+   377  ETABLE,EY_,S,Y  
+   378  ETABLE,EXY_,S,XY
+   379  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   380  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   381  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   382  *VWRITE,12,0
+   383  ('L',F4.0,',',F3.0) 
+   384  *VWRITE,SX(1),SY(1),SXY(1)  
+   385  (E13.5,',',E13.5,',',E13.5) 
+   386  LAYER,13
+   387  SHELL,TOP   
+   388  ETABLE,EX_,S,X  
+   389  ETABLE,EY_,S,Y  
+   390  ETABLE,EXY_,S,XY
+   391  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   392  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   393  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   394  *VWRITE,13,1
+   395  ('L',F4.0,',',F3.0) 
+   396  *VWRITE,SX(1),SY(1),SXY(1)  
+   397  (E13.5,',',E13.5,',',E13.5) 
+   398  LAYER,13
+   399  SHELL,BOT   
+   400  ETABLE,EX_,S,X  
+   401  ETABLE,EY_,S,Y  
+   402  ETABLE,EXY_,S,XY
+   403  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   404  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   405  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   406  *VWRITE,13,0
+   407  ('L',F4.0,',',F3.0) 
+   408  *VWRITE,SX(1),SY(1),SXY(1)  
+   409  (E13.5,',',E13.5,',',E13.5) 
+   410  LAYER,14
+   411  SHELL,TOP   
+   412  ETABLE,EX_,S,X  
+   413  ETABLE,EY_,S,Y  
+   414  ETABLE,EXY_,S,XY
+   415  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   416  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   417  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   418  *VWRITE,14,1
+   419  ('L',F4.0,',',F3.0) 
+   420  *VWRITE,SX(1),SY(1),SXY(1)  
+   421  (E13.5,',',E13.5,',',E13.5) 
+   422  LAYER,14
+   423  SHELL,BOT   
+   424  ETABLE,EX_,S,X  
+   425  ETABLE,EY_,S,Y  
+   426  ETABLE,EXY_,S,XY
+   427  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   428  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   429  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   430  *VWRITE,14,0
+   431  ('L',F4.0,',',F3.0) 
+   432  *VWRITE,SX(1),SY(1),SXY(1)  
+   433  (E13.5,',',E13.5,',',E13.5) 
+   434  LAYER,15
+   435  SHELL,TOP   
+   436  ETABLE,EX_,S,X  
+   437  ETABLE,EY_,S,Y  
+   438  ETABLE,EXY_,S,XY
+   439  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   440  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   441  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   442  *VWRITE,15,1
+   443  ('L',F4.0,',',F3.0) 
+   444  *VWRITE,SX(1),SY(1),SXY(1)  
+   445  (E13.5,',',E13.5,',',E13.5) 
+   446  LAYER,15
+   447  SHELL,BOT   
+   448  ETABLE,EX_,S,X  
+   449  ETABLE,EY_,S,Y  
+   450  ETABLE,EXY_,S,XY
+   451  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   452  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   453  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   454  *VWRITE,15,0
+   455  ('L',F4.0,',',F3.0) 
+   456  *VWRITE,SX(1),SY(1),SXY(1)  
+   457  (E13.5,',',E13.5,',',E13.5) 
+   458  LAYER,16
+   459  SHELL,TOP   
+   460  ETABLE,EX_,S,X  
+   461  ETABLE,EY_,S,Y  
+   462  ETABLE,EXY_,S,XY
+   463  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   464  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   465  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   466  *VWRITE,16,1
+   467  ('L',F4.0,',',F3.0) 
+   468  *VWRITE,SX(1),SY(1),SXY(1)  
+   469  (E13.5,',',E13.5,',',E13.5) 
+   470  LAYER,16
+   471  SHELL,BOT   
+   472  ETABLE,EX_,S,X  
+   473  ETABLE,EY_,S,Y  
+   474  ETABLE,EXY_,S,XY
+   475  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   476  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   477  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   478  *VWRITE,16,0
+   479  ('L',F4.0,',',F3.0) 
+   480  *VWRITE,SX(1),SY(1),SXY(1)  
+   481  (E13.5,',',E13.5,',',E13.5) 
+   482  LAYER,17
+   483  SHELL,TOP   
+   484  ETABLE,EX_,S,X  
+   485  ETABLE,EY_,S,Y  
+   486  ETABLE,EXY_,S,XY
+   487  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   488  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   489  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   490  *VWRITE,17,1
+   491  ('L',F4.0,',',F3.0) 
+   492  *VWRITE,SX(1),SY(1),SXY(1)  
+   493  (E13.5,',',E13.5,',',E13.5) 
+   494  LAYER,17
+   495  SHELL,BOT   
+   496  ETABLE,EX_,S,X  
+   497  ETABLE,EY_,S,Y  
+   498  ETABLE,EXY_,S,XY
+   499  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   500  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   501  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   502  *VWRITE,17,0
+   503  ('L',F4.0,',',F3.0) 
+   504  *VWRITE,SX(1),SY(1),SXY(1)  
+   505  (E13.5,',',E13.5,',',E13.5) 
+   506  LAYER,18
+   507  SHELL,TOP   
+   508  ETABLE,EX_,S,X  
+   509  ETABLE,EY_,S,Y  
+   510  ETABLE,EXY_,S,XY
+   511  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   512  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   513  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   514  *VWRITE,18,1
+   515  ('L',F4.0,',',F3.0) 
+   516  *VWRITE,SX(1),SY(1),SXY(1)  
+   517  (E13.5,',',E13.5,',',E13.5) 
+   518  LAYER,18
+   519  SHELL,BOT   
+   520  ETABLE,EX_,S,X  
+   521  ETABLE,EY_,S,Y  
+   522  ETABLE,EXY_,S,XY
+   523  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   524  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   525  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   526  *VWRITE,18,0
+   527  ('L',F4.0,',',F3.0) 
+   528  *VWRITE,SX(1),SY(1),SXY(1)  
+   529  (E13.5,',',E13.5,',',E13.5) 
+   530  LAYER,19
+   531  SHELL,TOP   
+   532  ETABLE,EX_,S,X  
+   533  ETABLE,EY_,S,Y  
+   534  ETABLE,EXY_,S,XY
+   535  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   536  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   537  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   538  *VWRITE,19,1
+   539  ('L',F4.0,',',F3.0) 
+   540  *VWRITE,SX(1),SY(1),SXY(1)  
+   541  (E13.5,',',E13.5,',',E13.5) 
+   542  LAYER,19
+   543  SHELL,BOT   
+   544  ETABLE,EX_,S,X  
+   545  ETABLE,EY_,S,Y  
+   546  ETABLE,EXY_,S,XY
+   547  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   548  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   549  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   550  *VWRITE,19,0
+   551  ('L',F4.0,',',F3.0) 
+   552  *VWRITE,SX(1),SY(1),SXY(1)  
+   553  (E13.5,',',E13.5,',',E13.5) 
+   554  LAYER,20
+   555  SHELL,TOP   
+   556  ETABLE,EX_,S,X  
+   557  ETABLE,EY_,S,Y  
+   558  ETABLE,EXY_,S,XY
+   559  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   560  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   561  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   562  *VWRITE,20,1
+   563  ('L',F4.0,',',F3.0) 
+   564  *VWRITE,SX(1),SY(1),SXY(1)  
+   565  (E13.5,',',E13.5,',',E13.5) 
+   566  LAYER,20
+   567  SHELL,BOT   
+   568  ETABLE,EX_,S,X  
+   569  ETABLE,EY_,S,Y  
+   570  ETABLE,EXY_,S,XY
+   571  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   572  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   573  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   574  *VWRITE,20,0
+   575  ('L',F4.0,',',F3.0) 
+   576  *VWRITE,SX(1),SY(1),SXY(1)  
+   577  (E13.5,',',E13.5,',',E13.5) 
+   578  LAYER,21
+   579  SHELL,TOP   
+   580  ETABLE,EX_,S,X  
+   581  ETABLE,EY_,S,Y  
+   582  ETABLE,EXY_,S,XY
+   583  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   584  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   585  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   586  *VWRITE,21,1
+   587  ('L',F4.0,',',F3.0) 
+   588  *VWRITE,SX(1),SY(1),SXY(1)  
+   589  (E13.5,',',E13.5,',',E13.5) 
+   590  LAYER,21
+   591  SHELL,BOT   
+   592  ETABLE,EX_,S,X  
+   593  ETABLE,EY_,S,Y  
+   594  ETABLE,EXY_,S,XY
+   595  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   596  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   597  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   598  *VWRITE,21,0
+   599  ('L',F4.0,',',F3.0) 
+   600  *VWRITE,SX(1),SY(1),SXY(1)  
+   601  (E13.5,',',E13.5,',',E13.5) 
+   602  LAYER,22
+   603  SHELL,TOP   
+   604  ETABLE,EX_,S,X  
+   605  ETABLE,EY_,S,Y  
+   606  ETABLE,EXY_,S,XY
+   607  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   608  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   609  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   610  *VWRITE,22,1
+   611  ('L',F4.0,',',F3.0) 
+   612  *VWRITE,SX(1),SY(1),SXY(1)  
+   613  (E13.5,',',E13.5,',',E13.5) 
+   614  LAYER,22
+   615  SHELL,BOT   
+   616  ETABLE,EX_,S,X  
+   617  ETABLE,EY_,S,Y  
+   618  ETABLE,EXY_,S,XY
+   619  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   620  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   621  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   622  *VWRITE,22,0
+   623  ('L',F4.0,',',F3.0) 
+   624  *VWRITE,SX(1),SY(1),SXY(1)  
+   625  (E13.5,',',E13.5,',',E13.5) 
+   626  LAYER,23
+   627  SHELL,TOP   
+   628  ETABLE,EX_,S,X  
+   629  ETABLE,EY_,S,Y  
+   630  ETABLE,EXY_,S,XY
+   631  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   632  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   633  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   634  *VWRITE,23,1
+   635  ('L',F4.0,',',F3.0) 
+   636  *VWRITE,SX(1),SY(1),SXY(1)  
+   637  (E13.5,',',E13.5,',',E13.5) 
+   638  LAYER,23
+   639  SHELL,BOT   
+   640  ETABLE,EX_,S,X  
+   641  ETABLE,EY_,S,Y  
+   642  ETABLE,EXY_,S,XY
+   643  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   644  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   645  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   646  *VWRITE,23,0
+   647  ('L',F4.0,',',F3.0) 
+   648  *VWRITE,SX(1),SY(1),SXY(1)  
+   649  (E13.5,',',E13.5,',',E13.5) 
+   650  LAYER,24
+   651  SHELL,TOP   
+   652  ETABLE,EX_,S,X  
+   653  ETABLE,EY_,S,Y  
+   654  ETABLE,EXY_,S,XY
+   655  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   656  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   657  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   658  *VWRITE,24,1
+   659  ('L',F4.0,',',F3.0) 
+   660  *VWRITE,SX(1),SY(1),SXY(1)  
+   661  (E13.5,',',E13.5,',',E13.5) 
+   662  LAYER,24
+   663  SHELL,BOT   
+   664  ETABLE,EX_,S,X  
+   665  ETABLE,EY_,S,Y  
+   666  ETABLE,EXY_,S,XY
+   667  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   668  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   669  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   670  *VWRITE,24,0
+   671  ('L',F4.0,',',F3.0) 
+   672  *VWRITE,SX(1),SY(1),SXY(1)  
+   673  (E13.5,',',E13.5,',',E13.5) 
+   674  LAYER,25
+   675  SHELL,TOP   
+   676  ETABLE,EX_,S,X  
+   677  ETABLE,EY_,S,Y  
+   678  ETABLE,EXY_,S,XY
+   679  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   680  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   681  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   682  *VWRITE,25,1
+   683  ('L',F4.0,',',F3.0) 
+   684  *VWRITE,SX(1),SY(1),SXY(1)  
+   685  (E13.5,',',E13.5,',',E13.5) 
+   686  LAYER,25
+   687  SHELL,BOT   
+   688  ETABLE,EX_,S,X  
+   689  ETABLE,EY_,S,Y  
+   690  ETABLE,EXY_,S,XY
+   691  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   692  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   693  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   694  *VWRITE,25,0
+   695  ('L',F4.0,',',F3.0) 
+   696  *VWRITE,SX(1),SY(1),SXY(1)  
+   697  (E13.5,',',E13.5,',',E13.5) 
+   698  LAYER,26
+   699  SHELL,TOP   
+   700  ETABLE,EX_,S,X  
+   701  ETABLE,EY_,S,Y  
+   702  ETABLE,EXY_,S,XY
+   703  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   704  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   705  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   706  *VWRITE,26,1
+   707  ('L',F4.0,',',F3.0) 
+   708  *VWRITE,SX(1),SY(1),SXY(1)  
+   709  (E13.5,',',E13.5,',',E13.5) 
+   710  LAYER,26
+   711  SHELL,BOT   
+   712  ETABLE,EX_,S,X  
+   713  ETABLE,EY_,S,Y  
+   714  ETABLE,EXY_,S,XY
+   715  *VGET,SX(1),ELEM,1,ETAB,EX_ 
+   716  *VGET,SY(1),ELEM,1,ETAB,EY_ 
+   717  *VGET,SXY(1),ELEM,1,ETAB,EXY_   
+   718  *VWRITE,26,0
+   719  ('L',F4.0,',',F3.0) 
+   720  *VWRITE,SX(1),SY(1),SXY(1)  
+   721  (E13.5,',',E13.5,',',E13.5) 
+   722  *CFCLOS 
+   723  FINISH  
+   724  /EXIT,NOSAVE
+
+ RUN SETUP PROCEDURE FROM FILE= D:\ANSYS Inc\ANSYS Student\v261\Ansys\apdl\start.ans
+
+ /INPUT FILE= D:\ANSYS Inc\ANSYS Student\v261\Ansys\apdl\start.ans  LINE=       0
+
+ TITLE= 
+ val_old2                                                                      
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:07  NOV 16, 2026 Elapsed Time=      6.284
+
+ val_old2                                                                      
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ELEMENT TYPE          1 IS SHELL181     4-NODE SHELL                
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS SHELL181     4-NODE SHELL                
+  KEYOPT( 1- 6)=        0      0      2        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS SHELL181     4-NODE SHELL                
+  KEYOPT( 1- 6)=        0      0      2        0      0      0
+  KEYOPT( 7-12)=        0      2      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ MATERIAL          1     EX   =  0.1350000E+12  
+
+ MATERIAL          1     EY   =  0.1000000E+11  
+
+ MATERIAL          1     EZ   =  0.1000000E+11  
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ MATERIAL          1     PRYZ =  0.4000000      
+
+ MATERIAL          1     PRXZ =  0.3000000      
+
+ MATERIAL          1     GXY  =  0.5000000E+10  
+
+ MATERIAL          1     GYZ  =  0.3600000E+10  
+
+ MATERIAL          1     GXZ  =  0.5000000E+10  
+
+ MATERIAL          1     DENS =   1600.000      
+                                      
+   INPUT SECTION ID NUMBER               1
+   INPUT SECTION TYPE                 SHELL
+   INPUT SHELL SECTION NAME                   
+
+
+ Shell Section ID=        1 Number of layers=    1  Total Thickness=     0.000120
+ Shell Section ID=        1 Number of layers=    2  Total Thickness=     0.000241
+ Shell Section ID=        1 Number of layers=    3  Total Thickness=     0.000361
+ Shell Section ID=        1 Number of layers=    4  Total Thickness=     0.000482
+ Shell Section ID=        1 Number of layers=    5  Total Thickness=     0.000602
+ Shell Section ID=        1 Number of layers=    6  Total Thickness=     0.000722
+ Shell Section ID=        1 Number of layers=    7  Total Thickness=     0.000843
+ Shell Section ID=        1 Number of layers=    8  Total Thickness=     0.000963
+ Shell Section ID=        1 Number of layers=    9  Total Thickness=     0.001083
+ Shell Section ID=        1 Number of layers=   10  Total Thickness=     0.001204
+ Shell Section ID=        1 Number of layers=   11  Total Thickness=     0.001324
+ Shell Section ID=        1 Number of layers=   12  Total Thickness=     0.001445
+ Shell Section ID=        1 Number of layers=   13  Total Thickness=     0.001565
+ Shell Section ID=        1 Number of layers=   14  Total Thickness=     0.001685
+ Shell Section ID=        1 Number of layers=   15  Total Thickness=     0.001806
+ Shell Section ID=        1 Number of layers=   16  Total Thickness=     0.001926
+ Shell Section ID=        1 Number of layers=   17  Total Thickness=     0.002047
+ Shell Section ID=        1 Number of layers=   18  Total Thickness=     0.002167
+ Shell Section ID=        1 Number of layers=   19  Total Thickness=     0.002287
+ Shell Section ID=        1 Number of layers=   20  Total Thickness=     0.002408
+ Shell Section ID=        1 Number of layers=   21  Total Thickness=     0.002528
+ Shell Section ID=        1 Number of layers=   22  Total Thickness=     0.002648
+ Shell Section ID=        1 Number of layers=   23  Total Thickness=     0.002769
+ Shell Section ID=        1 Number of layers=   24  Total Thickness=     0.002889
+ Shell Section ID=        1 Number of layers=   25  Total Thickness=     0.003010
+ Shell Section ID=        1 Number of layers=   26  Total Thickness=     0.003130
+
+ COORDINATE SYSTEM         11 DEFINITION.  TYPE= 0  (CARTESIAN)  
+   XC,YC,ZC=  0.0000      0.0000      0.0000    
+   ANGLES=   90.00    0.00    0.00   PARAMETERS=   1.000   1.000
+   ORIENTATION=  0.00  1.00  0.00  -1.00  0.00  0.00   0.00  0.00  1.00
+
+ ACTIVE COORDINATE SYSTEM SET TO        11  (CARTESIAN)  
+
+ ACTIVE COORDINATE SYSTEM SET TO          0  (CARTESIAN)  
+
+ KEYPOINT        1                  X,Y,Z=   0.00000       0.00000       0.00000      IN CSYS=        0
+
+ KEYPOINT        2                  X,Y,Z=  0.300000       0.00000       0.00000      IN CSYS=        0
+
+ KEYPOINT        3                  X,Y,Z=  0.303000      0.150000       0.00000      IN CSYS=        0
+
+ KEYPOINT        4                  X,Y,Z=  0.193000      0.150000       0.00000      IN CSYS=        0
+
+ DEFINE AREA BY LIST OF KEYPOINTS
+   KEYPOINT LIST =      1     2     3     4
+
+     AREA NUMBER =      1
+
+ ELEMENT COORDINATE SYSTEM IS PARALLEL TO COORDINATE SYSTEM        11
+
+ SECTION ID NUMBER=        1
+
+ DEFAULT ELEMENT DIVISIONS PER LINE BASED ON ELEMENT SIZE =  0.300E-02
+
+ GENERATE NODES AND ELEMENTS   IN  ALL  SELECTED AREAS    
+    ** AREA     1 MESHED WITH     3761 QUADRILATERALS,        2 TRIANGLES **
+
+ NUMBER OF AREAS MESHED     =          1
+ MAXIMUM NODE NUMBER        =       3898
+ MAXIMUM ELEMENT NUMBER     =       3763
+
+ SELECT       FOR ITEM=LOC  COMPONENT=Y     BETWEEN  0.0000     AND   0.0000    
+   KABS=  0.  TOLERANCE= 0.100000E-05
+
+        1  LINES (OF        4  DEFINED) SELECTED BY LSEL  COMMAND.
+
+ SELECT      ALL NODES (INTERIOR TO LINE, AND AT KEYPOINTS)
+        RELATED TO SELECTED LINE SET.
+
+        101  NODES (OF       3898  DEFINED) SELECTED FROM 
+        1 SELECTED LINES BY NSLL COMMAND.
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO        3898 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =         7.087
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A MODAL ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+
+ USE SYM. BLOCK LANCZOS MODE EXTRACTION METHOD
+  EXTRACT     6 MODES
+  NORMALIZE THE MODE SHAPES TO THE MASS MATRIX
+
+
+ NUMBER OF MODES TO EXPAND=     6
+  DO NOT CALCULATE ELEMENT RESULTS
+
+ *** NOTE ***                            ELAPSED TIME =       7.176   TIME= 10:23:08
+ The automatic domain decomposition logic has selected the MESH domain   
+ decomposition method with 2 processes per solution.                     
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS SHELL181. IT IS ASSOCIATED WITH ELASTOPLASTIC 
+ MATERIALS ONLY. KEYOPT(8) IS ALREADY SET AS SUGGESTED. KEYOPT(3)=2 
+ IS SUGGESTED FOR HIGHER ACCURACY OF MEMBRANE STRESSES; OTHERWISE, 
+ KEYOPT(3)=0 IS SUGGESTED.
+
+ ELEMENT TYPE         1 HAS KEYOPT(3)=2. FOR THE SPECIFIED ANALYSIS TYPE, LUMPED MASS
+ MATRIX OPTION (LUMPM, ON) IS SUGGESTED.
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:08  NOV 16, 2026 Elapsed Time=      7.184
+
+ val_old2                                                                      
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .MODAL                
+      EXTRACTION METHOD. . . . . . . . . . . . . .BLOCK LANCZOS
+   NUMBER OF MODES TO EXTRACT. . . . . . . . . . .     6
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+   NUMBER OF MODES TO EXPAND . . . . . . . . . . .     6
+   ELEMENT RESULTS CALCULATION . . . . . . . . . .OFF
+
+ *** NOTE ***                            ELAPSED TIME =       7.185   TIME= 10:23:08
+ Poisson's ratio PR input has been converted to NU input.                
+
+ *** NOTE ***                            ELAPSED TIME =       7.188   TIME= 10:23:08
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 3763
+  ...Number of nodes:    3898
+  ...Decompose to 2 CPU domains
+  ...Element load balance ratio =     1.001
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   THERMAL STRAINS INCLUDED IN THE LOAD VECTOR . .   YES
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.15400        0.0000        0.0000     |     0.0000       0.31672E-19  -0.97656E-02
+         0.0000       0.15400        0.0000     |   -0.31672E-19    0.0000       0.29480E-01
+         0.0000        0.0000       0.15400     |    0.97656E-02  -0.29480E-01    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.88748E-03  -0.20446E-02  -0.60630E-20
+                                                |   -0.20446E-02   0.64130E-02  -0.20085E-20
+                                                |   -0.60630E-20  -0.20085E-20   0.73002E-02
+
+   TOTAL MASS = 0.15400    
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=   0.19143       0.63415E-01   0.20567E-18
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.26820E-03  -0.17514E-03  -0.52662E-35
+       -0.17514E-03   0.76968E-03  -0.30093E-35
+       -0.52662E-35  -0.30093E-35   0.10376E-02
+
+   PRINCIPAL INERTIAS =   0.21309E-03   0.82479E-03   0.10376E-02
+   ORIENTATION VECTORS OF THE INERTIA PRINCIPAL AXES IN GLOBAL CARTESIAN
+     ( 0.954, 0.300, 0.000) (-0.300, 0.954, 0.000) ( 0.000, 0.000, 1.000) 
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1  0.153996    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 264187037 at element 3645.                                    
+ Minimum = 76155166.3 at element 2197.                                   
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1      3763  SHELL181          4.8839   0.001297876
+ Elapsed Time at end of element matrix formulation = 9.7187594.          
+
+  BLOCK LANCZOS CALCULATION OF UP TO     6 EIGENVECTORS.
+  NUMBER OF EQUATIONS              =        22782
+  MAXIMUM WAVEFRONT                =           38
+  MAXIMUM MODES STORED             =            6
+  MINIMUM EIGENVALUE               =  0.00000E+00
+  MAXIMUM EIGENVALUE               =  0.10000E+31
+
+
+
+  Memory allocated on only this MPI rank (rank     0)
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =    28.859 MB
+  Equation solver memory required for in-core mode     =    27.541 MB
+  Equation solver memory required for out-of-core mode =    10.269 MB
+  Total (solver and non-solver) memory allocated       =   472.218 MB
+
+
+  Total memory summed across all MPI ranks on this machines
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =    57.598 MB
+  Equation solver memory required for in-core mode     =    54.969 MB
+  Equation solver memory required for out-of-core mode =    20.419 MB
+  Total (solver and non-solver) memory allocated       =   672.785 MB
+
+ *** NOTE ***                            ELAPSED TIME =      10.036   TIME= 10:23:11
+ The Distributed Sparse Matrix Solver used by the Block Lanczos          
+ eigensolver is currently running in the in-core memory mode.  This      
+ memory mode uses the most amount of memory in order to avoid using the  
+ hard drive as much as possible, which most often results in the         
+ fastest solution time.  This mode is recommended if enough physical     
+ memory is present to accommodate all of the solver data.                
+
+  Process memory required for in-core LANCZOS Workspace             =     45.494766 MB
+  Process memory required for out-of-core LANCZOS Workspace         =     1.554398 MB
+
+  Total   memory required for in-core LANCZOS Workspace             =     88.567047 MB
+  Total   memory required for out-of-core LANCZOS Workspace         =     3.051117 MB
+
+  Lanczos Memory Mode : INCORE
+
+
+  >> Shift # 1 :  |                                  : 6 Eigenvalues Converged
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:11  NOV 16, 2026 Elapsed Time=     10.349
+
+ val_old2                                                                      
+
+
+
+ *** FREQUENCIES FROM BLOCK LANCZOS ITERATION ***
+
+  MODE    FREQUENCY (HERTZ)      
+
+
+    1     162.2845747817    
+    2     367.8127986394    
+    3     767.0445075268    
+    4     951.9951424023    
+    5     1330.826338592    
+    6     1414.067267502    
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:11  NOV 16, 2026 Elapsed Time=     10.388
+
+ val_old2                                                                      
+
+
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  X  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     162.285       0.61620E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     2     367.813       0.27188E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     3     767.045       0.13037E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     4     951.995       0.10504E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     5     1330.83       0.75141E-03    0.0000        0.000000     0.00000         0.00000         0.00000    
+     6     1414.07       0.70718E-03    0.0000        0.000000     0.00000         0.00000         0.00000    
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Y  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     162.285       0.61620E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     2     367.813       0.27188E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     3     767.045       0.13037E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     4     951.995       0.10504E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     5     1330.83       0.75141E-03    0.0000        0.000000     0.00000         0.00000         0.00000    
+     6     1414.07       0.70718E-03    0.0000        0.000000     0.00000         0.00000         0.00000    
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****  Z  DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     162.285       0.61620E-02   0.26880        1.000000    0.722538E-01    0.638918        0.469193    
+     2     367.813       0.27188E-02   0.89487E-01    0.332913    0.800795E-02    0.709730        0.520010E-01
+     3     767.045       0.13037E-02  -0.12734        0.473725    0.162148E-01    0.853112        0.105294    
+     4     951.995       0.10504E-02  -0.95756E-01    0.356234    0.916920E-02    0.934193        0.595418E-01
+     5     1330.83       0.75141E-03   0.79739E-01    0.296647    0.635830E-02    0.990417        0.412888E-01
+     6     1414.07       0.70718E-03  -0.32919E-01    0.122468    0.108368E-02     1.00000        0.703710E-02
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.113088                        0.734355    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTX DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     162.285       0.61620E-02   0.28258E-01    1.000000    0.798510E-03    0.907367        0.899749    
+     2     367.813       0.27188E-02   0.64548E-02    0.228425    0.416648E-04    0.954711        0.469472E-01
+     3     767.045       0.13037E-02  -0.51699E-02    0.182953    0.267275E-04    0.985083        0.301162E-01
+     4     951.995       0.10504E-02  -0.25921E-02    0.091731    0.671907E-05    0.992718        0.757095E-02
+     5     1330.83       0.75141E-03   0.24435E-02    0.086471    0.597068E-05    0.999502        0.672768E-02
+     6     1414.07       0.70718E-03  -0.66188E-03    0.023423    0.438079E-06     1.00000        0.493621E-03
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.880030E-03                    0.991605    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTY DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     162.285       0.61620E-02  -0.61964E-01    1.000000    0.383955E-02    0.752797        0.598715    
+     2     367.813       0.27188E-02  -0.38029E-02    0.061373    0.144623E-04    0.755633        0.225516E-02
+     3     767.045       0.13037E-02   0.19059E-01    0.307583    0.363250E-03    0.826853        0.566429E-01
+     4     951.995       0.10504E-02   0.27792E-01    0.448512    0.772375E-03    0.978288        0.120439    
+     5     1330.83       0.75141E-03  -0.89725E-02    0.144802    0.805059E-04    0.994072        0.125536E-01
+     6     1414.07       0.70718E-03   0.54985E-02    0.088737    0.302334E-04     1.00000        0.471440E-02
+ -----------------------------------------------------------------------------------------------------------------
+   sum                                                            0.510037E-02                    0.795320    
+ -----------------------------------------------------------------------------------------------------------------
+
+
+
+          ***** PARTICIPATION FACTOR CALCULATION *****ROTZ DIRECTION
+                                                                                  CUMULATIVE     RATIO EFF.MASS
+  MODE   FREQUENCY       PERIOD      PARTIC.FACTOR     RATIO    EFFECTIVE MASS   MASS FRACTION   TO TOTAL MASS
+     1     162.285       0.61620E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     2     367.813       0.27188E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     3     767.045       0.13037E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     4     951.995       0.10504E-02    0.0000        0.000000     0.00000         0.00000         0.00000    
+     5     1330.83       0.75141E-03    0.0000        0.000000     0.00000         0.00000         0.00000    
+     6     1414.07       0.70718E-03    0.0000        0.000000     0.00000         0.00000         0.00000    
+
+
+
+
+
+ *** NOTE ***                            ELAPSED TIME =      10.389   TIME= 10:23:11
+ The modes requested are mass normalized (Nrmkey on MODOPT).  However,   
+ the modal masses and kinetic energies below are calculated with unit    
+ normalized modes.                                                       
+
+        ***** MODAL MASSES, KINETIC ENERGIES, AND TRANSLATIONAL EFFECTIVE MASSES SUMMARY *****
+
+                                                                         EFFECTIVE MASS
+  MODE  FREQUENCY   MODAL MASS     KENE      |      X-DIR      RATIO%   Y-DIR      RATIO%   Z-DIR      RATIO% 
+     1   162.3      0.2494E-03   129.6       |     0.000        0.00   0.000        0.00  0.7225E-01   46.92
+     2   367.8      0.5885E-04   157.2       |     0.000        0.00   0.000        0.00  0.8008E-02    5.20
+     3   767.0      0.3213E-04   373.1       |     0.000        0.00   0.000        0.00  0.1621E-01   10.53
+     4   952.0      0.1461E-04   261.4       |     0.000        0.00   0.000        0.00  0.9169E-02    5.95
+     5   1331.      0.1374E-04   480.2       |     0.000        0.00   0.000        0.00  0.6358E-02    4.13
+     6   1414.      0.1690E-04   666.9       |     0.000        0.00   0.000        0.00  0.1084E-02    0.70
+ --------------------------------------------------------------------------------------------------------------
+   sum                                       |     0.000        0.00   0.000        0.00  0.1131       73.44
+ --------------------------------------------------------------------------------------------------------------
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        4.312 MB WRITTEN ON ASSEMBLED MATRIX FILE: val_old2_0.full
+        0.625 MB WRITTEN ON MODAL MATRIX FILE: val_old2_0.mode
+        1.312 MB WRITTEN ON RESULTS FILE: val_old2_0.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =        10.503
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:11  NOV 16, 2026 Elapsed Time=     10.512
+
+ val_old2                                                                      
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            ELAPSED TIME =      10.513   TIME= 10:23:11
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+ SET PARAMETER DIMENSIONS ON  FRQ TYPE=ARRA  DIMENSIONS=     6     1     1
+
+ *DO LOOP ON PARAMETER= I FROM  1.0000     TO  6.0000     BY  1.0000    
+
+ *GET  FRQ       FROM  MODE      1  ITEM=FREQ       VALUE=  162.284575    
+
+ *ENDDO  INDEX= I                               
+
+ OPENED FILE= val_old2_freq.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+
+ USE FIRST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  162.28    
+ TITLE= val_old2                                                                
+
+ SELECT       FOR ITEM=LOC  COMPONENT=Y     BETWEEN 0.15000     AND  0.15000    
+   KABS=  0.  TOLERANCE= 0.750000E-03
+
+         38  NODES (OF       3898  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ *GET  NTIP      FROM  NODE  ITEM=COUN       VALUE=  38.0000000     
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =        10.522
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *** NOTE ***                            ELAPSED TIME =      10.522   TIME= 10:23:11
+ Some analysis options have been reset to their defaults.  Please verify 
+ current settings or respecify as required.                              
+
+ SURFACE LOAD ON AREA      1
+     LOAD KEY =1         LOAD LABEL = PRES
+     VALUES =           11200.              0.0000    
+
+ *** WARNING ***                         ELAPSED TIME =      10.523   TIME= 10:23:11
+ Both solid model and finite element model boundary conditions have been 
+ applied to this model.  As solid loads are transferred to the nodes or  
+ elements, they can overwrite directly applied loads.                    
+
+ *** NOTE ***                            ELAPSED TIME =      10.544   TIME= 10:23:11
+ The automatic domain decomposition logic has selected the MESH domain   
+ decomposition method with 2 processes per solution.                     
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ TRANSFER SOLID MODEL BOUNDARY CONDITIONS TO FINITE ELEMENT MODEL
+      SURFACE LOADS  TRANSFERRED FROM AREAS         =   3763
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS SHELL181. IT IS ASSOCIATED WITH ELASTOPLASTIC 
+ MATERIALS ONLY. KEYOPT(8) IS ALREADY SET AS SUGGESTED. KEYOPT(3)=2 
+ IS SUGGESTED FOR HIGHER ACCURACY OF MEMBRANE STRESSES; OTHERWISE, 
+ KEYOPT(3)=0 IS SUGGESTED.
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:11  NOV 16, 2026 Elapsed Time=     10.557
+
+ val_old2                                                                      
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            ELAPSED TIME =      10.561   TIME= 10:23:11
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            ELAPSED TIME =      10.565   TIME= 10:23:11
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 3763
+  ...Number of nodes:    3898
+  ...Decompose to 2 CPU domains
+  ...Element load balance ratio =     1.001
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= val_old2.mntr                                                                                                                                                                                                                                                       
+
+ *** NOTE ***                            ELAPSED TIME =      10.641   TIME= 10:23:11
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+        0.15400        0.0000        0.0000     |     0.0000       0.31672E-19  -0.97656E-02
+         0.0000       0.15400        0.0000     |   -0.31672E-19    0.0000       0.29480E-01
+         0.0000        0.0000       0.15400     |    0.97656E-02  -0.29480E-01    0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.88748E-03  -0.20446E-02  -0.60630E-20
+                                                |   -0.20446E-02   0.64130E-02  -0.20085E-20
+                                                |   -0.60630E-20  -0.20085E-20   0.73002E-02
+
+   TOTAL MASS = 0.15400    
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=   0.19143       0.63415E-01   0.20567E-18
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+        0.26820E-03  -0.17514E-03  -0.52662E-35
+       -0.17514E-03   0.76968E-03  -0.30093E-35
+       -0.52662E-35  -0.30093E-35   0.10376E-02
+
+   PRINCIPAL INERTIAS =   0.21309E-03   0.82479E-03   0.10376E-02
+   ORIENTATION VECTORS OF THE INERTIA PRINCIPAL AXES IN GLOBAL CARTESIAN
+     ( 0.954, 0.300, 0.000) (-0.300, 0.954, 0.000) ( 0.000, 0.000, 1.000) 
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1  0.153996    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 264187037 at element 3645.                                    
+ Minimum = 76155166.3 at element 2197.                                   
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1      3763  SHELL181          4.8746   0.001295410
+ Elapsed Time at end of element matrix formulation = 13.1001367.         
+
+ DISTRIBUTED SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =       22782,    Maximum wavefront =     54
+
+
+  Memory allocated on only this MPI rank (rank     0)
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =    33.042 MB
+  Equation solver memory required for in-core mode     =    31.749 MB
+  Equation solver memory required for out-of-core mode =    16.902 MB
+  Total (solver and non-solver) memory allocated       =   506.804 MB
+
+
+  Total memory summed across all MPI ranks on this machines
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =    62.503 MB
+  Equation solver memory required for in-core mode     =    60.068 MB
+  Equation solver memory required for out-of-core mode =    32.111 MB
+  Total (solver and non-solver) memory allocated       =   725.109 MB
+
+ *** NOTE ***                            ELAPSED TIME =      13.138   TIME= 10:23:14
+ The Distributed Sparse Matrix Solver is currently running in the        
+ in-core memory mode.  This memory mode uses the most amount of memory   
+ in order to avoid using the hard drive as much as possible, which most  
+ often results in the fastest solution time.  This mode is recommended   
+ if enough physical memory is present to accommodate all of the solver   
+ data.                                                                   
+ Distributed sparse solver maximum pivot= 444338512 at node 275 UY.      
+ Distributed sparse solver minimum pivot= 0.309317024 at node 102 ROTZ.  
+ Distributed sparse solver minimum pivot in absolute value= 0.309317024  
+ at node 102 ROTZ.                                                       
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1      3763  SHELL181         10.8717   0.002889117
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER     ENAME   TOTAL ELAPSED   AVG ELAPSED
+
+        1      3763  SHELL181          0.0519   0.000013786
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        2.875 MB WRITTEN ON ASSEMBLED MATRIX FILE: val_old2_0.full
+       37.000 MB WRITTEN ON RESULTS FILE: val_old2_0.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =        18.978
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2026 R1          26.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   10:23:20  NOV 16, 2026 Elapsed Time=     18.987
+
+ val_old2                                                                      
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= val_old2                                                                
+
+ SORT ON ITEM=U     COMPONENT=Z     ORDER= 0  KABS= 0  NMAX=    3898
+
+ SORT COMPLETED FOR    3898 VALUES.
+
+ *GET  UZMAX     FROM  SORT  ITEM=MAX        VALUE= 0.389710112E-02
+
+ *GET  UZMIN     FROM  SORT  ITEM=MIN        VALUE=-0.582399609E-07
+
+ NODE SORT REMOVED
+
+ *GET  NE        FROM  ELEM  ITEM=COUN           VALUE=  3763.00000    
+
+ SET PARAMETER DIMENSIONS ON  SX TYPE=ARRA  DIMENSIONS=  3763     1     1
+
+ SET PARAMETER DIMENSIONS ON  SY TYPE=ARRA  DIMENSIONS=  3763     1     1
+
+ SET PARAMETER DIMENSIONS ON  SXY TYPE=ARRA  DIMENSIONS=  3763     1     1
+
+ RSYS KEY SET TO LSYS
+
+ USE THE SOLUTION PHASE COORDINATE SYSTEMS FOR SOLUTION RESULTS
+
+ OPENED FILE= val_old2_stress.csv FOR COMMAND FILE DATA 
+
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   1
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   1
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   2
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   2
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   3
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   3
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   4
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   4
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   5
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   5
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   6
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   6
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   7
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   7
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   8
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   8
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   9
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER   9
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  10
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  10
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  11
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  11
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  12
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  12
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  13
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  13
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  14
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  14
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  15
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  15
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  16
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  16
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  17
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  17
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  18
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  18
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  19
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  19
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  20
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  20
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  21
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  21
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  22
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  22
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  23
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  23
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  24
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  24
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  25
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  25
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  26
+
+ NODAL RESULTS ARE SHELL TOP
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+ SELECT NODAL COMPONENT RESULTS ONLY FOR LAYER  26
+
+ NODAL RESULTS ARE SHELL BOTTOM
+
+ STORE EX_      FROM ITEM=S    COMP=X     FOR ALL SELECTED ELEMENTS
+
+ STORE EY_      FROM ITEM=S    COMP=Y     FOR ALL SELECTED ELEMENTS
+
+ STORE EXY_     FROM ITEM=S    COMP=XY    FOR ALL SELECTED ELEMENTS
+
+ VECTOR GET OPERATION  SX(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EX_     
+
+ VECTOR GET OPERATION  SY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EY_     
+
+ VECTOR GET OPERATION  SXY(1)  VECTOR LENGTH=    3763
+ NAME= ELEM         1  ETAB  EXY_    
+
+  COMMAND FILE CLOSED 
+
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =        24.270
+
+
+
+ EXIT MAPDL WITHOUT SAVING DATABASE
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          1
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2026 R1            Build: 26.1       Update: UP20260202   Platform: WINDOWS x64 
+Date Run: 11/16/2026   Time: 10:23     Process ID: 25308
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: 13th Gen Intel(R) Core(TM) i7-13620H
+
+Compiler: Intel(R) Fortran Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) C/C++ Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) oneAPI Math Kernel Library Version 2024.2.3-Product Build 20250403
+
+Number of machines requested            :    1
+Total number of cores available         :   16
+Number of physical cores available      :   10
+Number of processes requested           :    2
+Number of threads per process requested :    1
+Total number of cores requested         :    2 (Distributed Memory Parallel)               
+MPI Type: INTELMPI
+MPI Version: Intel(R) MPI Library 2021.16 for Windows* OS
+
+
+GPU Acceleration: Not Requested
+
+Job Name: val_old2_0
+Input File: val_old2.inp
+
+  Core                Machine Name   Working Directory
+ -----------------------------------------------------
+     0     computer   C:\Users\user\AppData\Local\Temp\claude\9bd19b2ad645d528\bbe4fed9-2eda-4105-85cb-6201fd1e9125\scratchpad\ansys
+     1     computer   C:\Users\user\AppData\Local\Temp\claude\9bd19b2ad645d528\bbe4fed9-2eda-4105-85cb-6201fd1e9125\scratchpad\ansys
+ 
+Latency time from master to core     1 =   21.897 microseconds
+ 
+Communication speed from master to core     1 =  4292.10 MB/sec
+
+Total CPU time for main thread                    :       16.8 seconds
+Total CPU time summed for all threads             :       16.7 seconds
+
+Elapsed time spent obtaining a license            :        1.8 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.8 seconds
+Elapsed time spent solution - preprocessing       :        0.1 seconds
+Elapsed time spent computing solution             :       11.3 seconds
+   Elapsed time in element formation & assembly   :        4.9 seconds
+   Elapsed time in equation solver                :        0.8 seconds
+   Elapsed time in element result calculations    :        5.6 seconds
+Elapsed time spent solution - postprocessing      :        0.2 seconds
+Elapsed time spent post-processing model (/POST1) :        5.3 seconds
+ 
+Equation solver used                              :            Sparse (symmetric)
+Sparse direct equation solver computational rate  :       10.4 Gflops
+
+Sum of disk space used on all processes           :      129.9 MB
+
+Sum of memory used on all processes               :      483.0 MB
+Sum of memory allocated on all processes          :     2496.0 MB
+Physical memory available                         :         32 GB
+Total amount of I/O written to disk               :        0.2 GB
+Total amount of I/O read from disk                :        0.1 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2026 R1         Build 26.1         UP20260202    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested   1024 MB |
+ |  Max Database Used(Master)    322 MB     Max Scratch Used(Master)     82 MB |
+ |  Max Database Used(Workers)     1 MB     Max Scratch Used(Workers)    78 MB |
+ |  Sum Database Used(All)       323 MB     Sum Scratch Used(All)       160 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =         16.719       Time  =  10:23:35          |
+ |        Elapsed Time (sec) =         34.711       Date  =  11/16/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

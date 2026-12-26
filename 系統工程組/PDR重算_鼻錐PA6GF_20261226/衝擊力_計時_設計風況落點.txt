@@ -1,0 +1,49 @@
+MODEL drogue D=1.100 Cd=0.720 | main D=2.320 Cd=0.720 event=指定下降高度 alt=300
+LOAD top=4.0 dm=0.000 delay=0.96 drogue2x=1.91 main2x=2.73 mainAirspeed=21.0 descent2500=23.5 descent350=21.1
+LOAD top=4.0 dm=0.000 delay=2.00 drogue2x=2.18 main2x=2.73 mainAirspeed=21.0 descent2500=23.5 descent350=21.1
+LOAD top=4.0 dm=0.000 delay=2.60 drogue2x=2.42 main2x=2.73 mainAirspeed=21.0 descent2500=23.5 descent350=21.1
+LOAD top=4.0 dm=0.821 delay=0.96 drogue2x=2.06 main2x=2.85 mainAirspeed=21.5 descent2500=24.0 descent350=21.6
+LOAD top=4.0 dm=0.821 delay=2.00 drogue2x=2.37 main2x=2.85 mainAirspeed=21.5 descent2500=24.0 descent350=21.6
+LOAD top=4.0 dm=0.821 delay=2.60 drogue2x=2.60 main2x=2.85 mainAirspeed=21.5 descent2500=24.0 descent350=21.6
+LOAD top=13.1 dm=0.000 delay=0.96 drogue2x=2.49 main2x=2.73 mainAirspeed=21.0 descent2500=23.5 descent350=21.1
+LOAD top=13.1 dm=0.000 delay=2.00 drogue2x=2.71 main2x=2.73 mainAirspeed=21.0 descent2500=23.5 descent350=21.1
+LOAD top=13.1 dm=0.000 delay=2.60 drogue2x=2.94 main2x=2.73 mainAirspeed=21.0 descent2500=23.5 descent350=21.1
+LOAD top=13.1 dm=0.821 delay=0.96 drogue2x=2.75 main2x=2.85 mainAirspeed=21.5 descent2500=24.0 descent350=21.6
+LOAD top=13.1 dm=0.821 delay=2.00 drogue2x=2.93 main2x=2.85 mainAirspeed=21.5 descent2500=24.0 descent350=21.6
+LOAD top=13.1 dm=0.821 delay=2.60 drogue2x=3.23 main2x=2.85 mainAirspeed=21.5 descent2500=24.0 descent350=21.6
+CDSWEEP dm=-0.82 drogueCd=0.65 drogue2x=2.39 main2x@0.65=2.61 @0.72=2.89 @0.80=3.21 v=21.7
+CDSWEEP dm=-0.82 drogueCd=0.72 drogue2x=2.65 main2x@0.65=2.35 @0.72=2.60 @0.80=2.89 v=20.6
+CDSWEEP dm=-0.82 drogueCd=0.80 drogue2x=2.94 main2x@0.65=2.11 @0.72=2.34 @0.80=2.60 v=19.5
+CDSWEEP dm=0.00 drogueCd=0.65 drogue2x=2.65 main2x@0.65=2.73 @0.72=3.02 @0.80=3.35 v=22.1
+CDSWEEP dm=0.00 drogueCd=0.72 drogue2x=2.94 main2x@0.65=2.46 @0.72=2.72 @0.80=3.03 v=21.0
+CDSWEEP dm=0.00 drogueCd=0.80 drogue2x=3.26 main2x@0.65=2.21 @0.72=2.45 @0.80=2.73 v=20.0
+CDSWEEP dm=0.82 drogueCd=0.65 drogue2x=2.92 main2x@0.65=2.85 @0.72=3.16 @0.80=3.51 v=22.6
+CDSWEEP dm=0.82 drogueCd=0.72 drogue2x=3.23 main2x@0.65=2.57 @0.72=2.85 @0.80=3.16 v=21.5
+CDSWEEP dm=0.82 drogueCd=0.80 drogue2x=3.59 main2x@0.65=2.31 @0.72=2.56 @0.80=2.85 v=20.4
+TIMER fast300=140.1 slow300=171.5 fast472=132.5 -> T=130
+TIMER fast case [top=13.1 from=90 dm=0.821 delay=2.60 cd=0.65] alt@T=539 (apogee error -132: 407) impactNoMain=153.4
+TIMER slow case [top=13.1 from=270 dm=-0.821 delay=0.96 cd=0.80] alt@T=1133 (apogee error +149: 1282)
+DRIFT from=0 old300 east=840 north=-957 dist=1273 in=true
+DRIFT from=0 new300 east=840 north=-957 dist=1273 in=true
+DRIFT from=0 newTimer east=839 north=-1160 dist=1432 in=true
+DRIFT from=45 old300 east=155 north=-662 dist=680 in=false
+DRIFT from=45 new300 east=155 north=-662 dist=680 in=false
+DRIFT from=45 newTimer east=29 north=-788 dist=788 in=false
+DRIFT from=90 old300 east=-120 north=1 dist=120 in=false
+DRIFT from=90 new300 east=-120 north=1 dist=120 in=false
+DRIFT from=90 newTimer east=-289 north=1 dist=289 in=false
+DRIFT from=135 old300 east=152 north=667 dist=684 in=false
+DRIFT from=135 new300 east=152 north=667 dist=684 in=false
+DRIFT from=135 newTimer east=26 north=793 dist=793 in=false
+DRIFT from=180 old300 east=839 north=957 dist=1273 in=true
+DRIFT from=180 new300 east=839 north=957 dist=1273 in=true
+DRIFT from=180 newTimer east=839 north=1161 dist=1432 in=true
+DRIFT from=225 old300 east=1544 north=684 dist=1689 in=true
+DRIFT from=225 new300 east=1544 north=684 dist=1689 in=true
+DRIFT from=225 newTimer east=1708 north=848 dist=1906 in=true
+DRIFT from=270 old300 east=1838 north=0 dist=1838 in=true
+DRIFT from=270 new300 east=1838 north=0 dist=1838 in=true
+DRIFT from=270 newTimer east=2083 north=0 dist=2083 in=true
+DRIFT from=315 old300 east=1545 north=-684 dist=1690 in=true
+DRIFT from=315 new300 east=1545 north=-684 dist=1690 in=true
+DRIFT from=315 newTimer east=1708 north=-847 dist=1906 in=true

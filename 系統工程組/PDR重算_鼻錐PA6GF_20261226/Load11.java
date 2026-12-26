@@ -120,7 +120,7 @@ public class Load11 {
 
         // 1. 衝擊力（主傘 300 m）
         for (double[] w : new double[][] {CONST4, DESIGN})
-            for (double dm : new double[] {0, 0.8205})
+            for (double dm : new double[] {0, 0.8211})
                 for (double delay : new double[] {0.96, 2.0, 2.6}) {
                     double dr = 0, mn = 0, v300 = 0, v3000 = 0, vm = 0;
                     for (int sd : seeds) {
@@ -136,7 +136,7 @@ public class Load11 {
                     System.out.flush();
                 }
 
-        for (double dm : new double[] {-0.8205, 0, 0.8205}) for (double cd : new double[] {0.65, 0.72, 0.80}) { Run r = sim(DESIGN, 90, 4, dm, 2.6, NEW, cd, null, 0); double q = r.load(r.depMain, aMain) / 0.72; System.out.printf("CDSWEEP dm=%.2f drogueCd=%.2f drogue2x=%.2f main2x@0.65=%.2f @0.72=%.2f @0.80=%.2f v=%.1f%n", dm, cd, 2 * r.load(r.dep, aNew) / 0.72 * cd, 2 * q * 0.65, 2 * q * 0.72, 2 * q * 0.80, r.airspeed(r.depMain)); System.out.flush(); }
+        for (double dm : new double[] {-0.8211, 0, 0.8211}) for (double cd : new double[] {0.65, 0.72, 0.80}) { Run r = sim(DESIGN, 90, 4, dm, 2.6, NEW, cd, null, 0); double q = r.load(r.depMain, aMain) / 0.72; System.out.printf("CDSWEEP dm=%.2f drogueCd=%.2f drogue2x=%.2f main2x@0.65=%.2f @0.72=%.2f @0.80=%.2f v=%.1f%n", dm, cd, 2 * r.load(r.dep, aNew) / 0.72 * cd, 2 * q * 0.65, 2 * q * 0.72, 2 * q * 0.80, r.airspeed(r.depMain)); System.out.flush(); }
 
         // 2. 備援計時器：主傘不開，看何時降到 472 / 300 m（472 = 340 + 最高點可能偏低 132 m）
         double fast472 = 1e9, fast300 = 1e9, slow300 = 0;
@@ -144,7 +144,7 @@ public class Load11 {
         String slowTag = "", fastTag = "";
         for (double[] w : new double[][] {CALM, DESIGN})
             for (double from : new double[] {90, 270})
-                for (double dm : new double[] {-0.8205, 0.8205})
+                for (double dm : new double[] {-0.8211, 0.8211})
                     for (double delay : new double[] {0.96, 2.6})
                         for (double cd : new double[] {0.65, 0.80}) {
                             if (w == CALM && from == 270) continue;

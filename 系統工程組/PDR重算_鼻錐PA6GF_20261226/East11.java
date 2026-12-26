@@ -94,7 +94,7 @@ public class East11 {
         if (a[1].equals("cases")) {
             PrintWriter w = new PrintWriter(new OutputStreamWriter(new FileOutputStream(a[2]), "UTF-8"));
             w.println(HEAD);
-            double E = AZ_EAST, W = Math.toRadians(270), B = 0.96, dm = 0.03 * 27.350;
+            double E = AZ_EAST, W = Math.toRadians(270), B = 0.96, dm = 0.03 * 27.369;
             w.println(run(base, "check_north_nowind", 0, 0, 0, null, 0, B));
             w.println(run(base, "east_nowind", E, 0, E, null, 0, B));
             for (int v = 1; v <= 4; v++) w.println(run(base, "east_head" + v, E, v, E, doc.getSimulation(v).getOptions().getRandomSeed(), 0, B));
@@ -118,7 +118,7 @@ public class East11 {
         } else if (a[1].equals("extra")) {
         PrintWriter w = new PrintWriter(new OutputStreamWriter(new FileOutputStream(a[2]), "UTF-8"));
         w.println(HEAD);
-        double E = AZ_EAST, W = Math.toRadians(270), B = 0.96, lim = 28.5 - 27.350;
+        double E = AZ_EAST, W = Math.toRadians(270), B = 0.96, lim = 28.5 - 27.369;
         Simulation cd = doc.getSimulation(13);
         int h = doc.getSimulation(4).getOptions().getRandomSeed(), t = doc.getSimulation(10).getOptions().getRandomSeed();
         w.println(run(cd, "cd110_nowind", E, 0, E, null, 0, B));
@@ -128,10 +128,10 @@ public class East11 {
         w.println(run(base, "mass285_head4", E, 4, E, h, lim, B));
         w.println(run(cd, "cd110_mass285_head4", E, 4, E, h, lim, B));
         w.println(run(cd, "cd110_mass285_nowind", E, 0, E, null, lim, B));
-        Simulation c9=doc.getSimulation(12); w.println(run(c9,"cd090_nowind",E,0,E,null,0,B)); w.println(run(c9,"cd090_massm3_nowind",E,0,E,null,-.03*27.350,B));
+        Simulation c9=doc.getSimulation(12); w.println(run(c9,"cd090_nowind",E,0,E,null,0,B)); w.println(run(c9,"cd090_massm3_nowind",E,0,E,null,-.03*27.369,B));
         RocketComponent ns=null; for(RocketComponent c:doc.getRocket()) if(c instanceof NoseCone) ns=c;
         w.println(run(base,"head6",E,6,E,h,0,B)); double rk=base.getOptions().getLaunchRodAngle(); base.getOptions().setLaunchRodAngle(Math.toRadians(5)); w.println(run(base,"rod85_nowind",E,0,E,null,0,B)); base.getOptions().setLaunchRodAngle(rk);
-        ns.setOverrideMass(.364); w.println(run(base,"nose364_nowind",E,0,E,null,0,B)); w.println(run(c9,"nose364_cd090_nowind",E,0,E,null,0,B)); for(double m:new double[]{-.7,-.5,-.3}) w.println(run(base,"nose364_av"+(1.5+m),E,0,E,null,m,B)); ns.setOverrideMass(.484); for(double m:new double[]{-.7,-.5,-.3}) w.println(run(base,"nose484_av"+(1.5+m),E,0,E,null,m,B));
+        ns.setOverrideMass(.381); w.println(run(base,"nose381_nowind",E,0,E,null,0,B)); w.println(run(c9,"nose381_cd090_nowind",E,0,E,null,0,B)); for(double m:new double[]{-.7,-.5,-.3}) w.println(run(base,"nose381_av"+(1.5+m),E,0,E,null,m,B)); ns.setOverrideMass(.508); for(double m:new double[]{-.7,-.5,-.3}) w.println(run(base,"nose508_av"+(1.5+m),E,0,E,null,m,B));
         w.close();
         } else {
             int from = Integer.parseInt(a[2]), to = Integer.parseInt(a[3]);

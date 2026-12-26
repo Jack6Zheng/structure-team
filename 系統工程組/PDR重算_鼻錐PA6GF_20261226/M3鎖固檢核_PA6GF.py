@@ -9,7 +9,7 @@ D, E_EDGE, F1, F2 = 3.0, 15.0, 2245.0, 4500.0
 BOLT, SHELL = 1760.5, 3.0 * 2.0 * 300.0          # A2-70 單剪 N；箭身 GFRP 2 mm 孔壁 N（結構組 11-26 檢核）
 XY, Z, KXY, KZ = 75.0, 27.0, 50.8 / 84.5, 44.4 / 61.4
 rows = []
-for t in (1.75, 3.0, 4.0):
+for t in (1.75, 3.0, 4.0, 4.5):
     for n in (6, 8, 10, 12):
         for wet in (0, 1):
             xy, z = XY * (KXY if wet else 1), Z * (KZ if wet else 1)

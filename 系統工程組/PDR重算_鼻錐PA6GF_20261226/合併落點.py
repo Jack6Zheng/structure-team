@@ -2,7 +2,7 @@
 用法：python 合併落點.py <重跑結果夾> <V10 落點夾> <輸出夾>。V10 與 V11 用同一組亂數。"""
 import csv, glob, sys
 new, old, out = sys.argv[1:4]
-for tag, src, dst in (("heavy", old + "/落點全部.csv", "落點_28.5kg.csv"), ("light", old + "/最輕27.15kg/落點全部.csv", "落點_最輕27.31kg.csv")):
+for tag, src, dst in (("heavy", old + "/落點全部.csv", "落點_28.5kg.csv"), ("light", old + "/最輕27.15kg/落點全部.csv", "落點_最輕27.33kg.csv")):
     rows = list(csv.DictReader(open(src, encoding="utf-8-sig")))
     re = {}
     for f in glob.glob(f"{new}/mc_{tag}_*.csv"):

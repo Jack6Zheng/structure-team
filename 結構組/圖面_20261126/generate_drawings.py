@@ -498,21 +498,26 @@ def draw_livery(ax, z0=0.0, z1=2872.0):
 
 
 def draw_marks(ax):
-    ax.add_patch(patches.Ellipse((1044, 0), 166, 136, fc='#0B0B0B', ec='none', zorder=5))
+    # 隊徽、ROCAFA、RAPTOR 都在最前面（隊長 2026-12-27）；字不跨 Z=612 分離面，後段留給贊助商
+    ax.add_patch(patches.Ellipse((268, 0), 160, 133, fc='#0B0B0B', ec='none', zorder=5))
     if os.path.exists(EMBLEM):
         im = plt.imread(EMBLEM)
         ys, xs = np.nonzero(im.max(axis=2) > 60)  # 裁到剛好包住圖案的正方形
         cy, cx = (ys.min() + ys.max()) // 2, (xs.min() + xs.max()) // 2
         n = min(int(np.hypot(ys - cy, xs - cx).max() * 1.05), cy, cx, im.shape[0] - cy, im.shape[1] - cx)
-        pic = ax.imshow(np.rot90(im[cy - n:cy + n, cx - n:cx + n]), extent=(961, 1127, -68, 68), zorder=6,
+        pic = ax.imshow(np.rot90(im[cy - n:cy + n, cx - n:cx + n]), extent=(188, 348, -66.5, 66.5), zorder=6,
                         interpolation='antialiased')  # 圖頂朝鼻錐
-        pic.set_clip_path(patches.Ellipse((1044, 0), 166, 136, transform=ax.transData))
+        pic.set_clip_path(patches.Ellipse((268, 0), 160, 133, transform=ax.transData))
     else:
-        ax.text(1044, 0, '隊徽', color='white', ha='center', va='center', fontsize=8, zorder=6)
-    w1 = real_text(ax, 'ROCAFA', 1414, 0, 61, color=WHITE, font=BAHN)
-    w2 = real_text(ax, 'RAPTOR', 2100, 0, 61, color=INK, font=BAHN)
+        ax.text(268, 0, '隊徽', color='white', ha='center', va='center', fontsize=8, zorder=6)
+    w1 = real_text(ax, 'ROCAFA', 480, 0, 50, color=WHITE, font=BAHN)
+    w2 = real_text(ax, 'RAPTOR', 762, 0, 50, color=INK, font=BAHN)
     for k, d in enumerate('311'):
         real_text(ax, d, 2360 + k * 58, 0, 50, rot=90, color=INK)
+    for a, b in ((932, 1842), (1932, 2315)):
+        ax.add_patch(patches.Rectangle((a, -58), b - a, 116, fc='none', ec='#475569', lw=1.1, ls='--', zorder=7))
+        ax.text((a + b) / 2, 0, f'贊助商 Logo 區\n長 {b - a} mm', ha='center', va='center', fontsize=9, fontweight='bold',
+                color='#475569', zorder=7, clip_on=True)
     return w1, w2
 
 
@@ -524,15 +529,17 @@ def make_09():
     draw_livery(ax1)
     w1, w2 = draw_marks(ax1)
     ax1.set_aspect('equal')
-    draw_dim(ax1, 961, -70, 1127, -70, '隊徽 Ø166 mm', offset=-50)
-    draw_dim(ax1, 1414 - w1 / 2, -32, 1414 + w1 / 2, -32, f'ROCAFA 字高 61 mm，長約 {w1:.0f} mm', offset=-88)
-    draw_dim(ax1, 2100 - w2 / 2, -32, 2100 + w2 / 2, -32, f'RAPTOR 字高 61 mm，長約 {w2:.0f} mm', offset=-88)
+    draw_dim(ax1, 188, -70, 348, -70, '隊徽 Ø160', offset=-50)
+    ax1.axvline(612, color='#DC2626', ls='--', lw=1.1, zorder=8)
+    ax1.text(620, 215, '分離面 Z=612（字不跨過）', color='#DC2626', fontsize=8, fontweight='bold')
+    draw_dim(ax1, 480 - w1 / 2, -32, 480 + w1 / 2, -32, f'ROCAFA\n字高 50、長 {w1:.0f}', offset=-88)
+    draw_dim(ax1, 762 - w2 / 2, -32, 762 + w2 / 2, -32, f'RAPTOR\n字高 50、長 {w2:.0f}', offset=-88)
     ax1.annotate('隊伍編號 311（只放這裡，4 片尾翼前方各一組）', xy=(2418, 77), xytext=(2300, 215), ha='center', fontsize=8.5,
                  fontweight='bold', color='#B91C1C', arrowprops=dict(arrowstyle='->', color='#B91C1C'))
     ax1.set_ylabel('徑向 R (mm)')
     ax1.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax1, 'SYS.23 (A)', '全箭識別標記配置（照渲染圖）',
-                        '酬載段：隊徽＋ROCAFA | 發動機段：RAPTOR | 尾翼前方箭身：311', '比例 1:9 (實物等比)', 400, 50, -285)
+    add_title_and_scale(ax1, 'SYS.23 (A)', '全箭識別標記配置',
+                        '最前面：隊徽＋ROCAFA（航電段）、RAPTOR（傘艙段） | 酬載段與發動機段：贊助商 Logo | 尾翼前方箭身：311', '比例 1:9 (實物等比)', 400, 50, -285)
 
     # (B) 正對一片尾翼看，鼻錐在左，豎立時由上往下讀 3、1、1
     ax2.set_xlim(1860, 3040)
@@ -565,7 +572,7 @@ def make_10():
     draw_livery(ax)
     draw_marks(ax)
     ax.set_aspect('equal')
-    for z, x, t in [(55, 90, '鼻錐尖：深藍'), (700, 700, '箭身前段：ROCAFA 粉（#F5A1A0）'), (1877, 1720, '深藍色環'),
+    for z, x, t in [(55, 90, '鼻錐尖：深藍'), (1200, 1200, '箭身前段：ROCAFA 粉（#F5A1A0）'), (1877, 1720, '深藍色環'),
                     (2010, 2140, '發動機段：白（#F6F4F2）'), (2600, 2560, '箭尾尖羽：粉、深藍、白')]:
         ax.annotate(t, xy=(z, 60 if z < 100 else 77), xytext=(x, 190 if z != 1877 else 130), ha='center', fontsize=8.5, fontweight='bold', color='#1E293B',
                     arrowprops=dict(arrowstyle='->', color='#1E293B'))
@@ -575,7 +582,7 @@ def make_10():
     ax.set_xlabel('軸向座標 Z (mm)')
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax, 'STR.10', '全箭塗裝規劃圖（照渲染圖）', '粉白雙色＋箭尾尖羽', '比例 1:9 (實物等比)', 400, 50, -300)
+    add_title_and_scale(ax, 'STR.10', '全箭塗裝規劃圖', '配色照渲染圖：粉白雙色＋箭尾尖羽；標記位置見圖 09', '比例 1:9 (實物等比)', 400, 50, -300)
     plt.tight_layout(rect=[0, 0.025, 1, 1])
     save(fig, '10_STR10_塗裝規劃.png')
 

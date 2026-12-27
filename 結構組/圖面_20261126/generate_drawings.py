@@ -1,9 +1,13 @@
 import os
+import re
 import argparse
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+from matplotlib.textpath import TextPath
+from matplotlib.font_manager import FontProperties
+from matplotlib.transforms import Affine2D
 import numpy as np
 
 plt.rcParams['font.sans-serif'] = ['Microsoft JhengHei', 'SimHei', 'DejaVu Sans']
@@ -11,6 +15,30 @@ plt.rcParams['axes.unicode_minus'] = False
 
 DEFAULT_CLOUD_DIR = r"G:\我的雲端硬碟\Workspace\火箭競賽\結構組\圖面_20261126"
 OUT_DIR = DEFAULT_CLOUD_DIR
+REV = '構型 V11｜2026-12-27 重繪｜數值為分析或設計值，未實測'
+
+
+def save(fig, name):
+    fig.canvas.draw()
+    for ax in fig.axes:  # 標題比例依實際版面計算，以原尺寸列印為準
+        w_mm = ax.get_window_extent().width / fig.dpi * 25.4
+        scale = (ax.get_xlim()[1] - ax.get_xlim()[0]) / w_mm
+        title = re.sub(r'比例 1:[0-9.]+ \([^)]*\)', f'比例約 1:{scale:.1f}（原尺寸列印）', ax.get_title(loc='left'))
+        ax.set_title(title, fontsize=12, fontweight='bold', loc='left', pad=16, color='#0F172A')
+        print(name, title.split('|')[-1].strip())
+    fig.text(0.995, 0.004, REV, ha='right', va='bottom', fontsize=7.5, color='#475569')
+    fig.savefig(os.path.join(OUT_DIR, name), dpi=300)
+    plt.close(fig)
+
+
+def real_text(ax, text, x, y, height, rot=0, color='#0F172A'):
+    """以真實 mm 尺寸畫字（字高 height，中心 x, y），回傳未旋轉的字寬。"""
+    tp = TextPath((0, 0), text, size=100, prop=FontProperties(family='DejaVu Sans', weight='bold'))
+    b = tp.get_extents()
+    k = height / b.height
+    t = Affine2D().translate(-(b.x0 + b.x1) / 2, -(b.y0 + b.y1) / 2).scale(k).rotate_deg(rot).translate(x, y)
+    ax.add_patch(patches.PathPatch(t.transform_path(tp), fc=color, ec='none', zorder=6))
+    return b.width * k
 
 
 def add_title_and_scale(ax, code, title, subtitle, scale_text, bar_len_mm, bar_x, bar_y):
@@ -78,12 +106,11 @@ def make_01():
     ax.set_xlabel('軸向座標 Z (mm，鼻錐尖端 Z=0)')
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax, 'SYS.14', '2027 台灣盃 3K 火箭全箭全長圖（V10 / 頭錐 v7 基準）',
+    add_title_and_scale(ax, 'SYS.14', '2027 台灣盃 3K 火箭全箭全長圖（V11）',
                         '單位：mm | 箭體外徑 154.0 mm / 內徑 150.0 mm GFRP | 尾翼 200-70-115-90 mm | 隊伍編號 311',
                         '比例 1:9 (實物等比)', 400, 50, -320)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '01_SYS14_全長圖.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '01_SYS14_全長圖.png')
 
 
 # 2. SYS.4 內部配置圖 (True Scale ~1:9; 2026-12-20 不密封酬載艙＋2xØ4.0 mm 洩壓孔改版)
@@ -91,28 +118,29 @@ def make_02():
     fig, ax = plt.subplots(figsize=(16, 5.2), dpi=300)
     z_nc = np.linspace(0, 179, 50)
     r_nc = 77 * (z_nc / 179) ** 0.75
-    ax.plot(z_nc, r_nc, 'k-', lw=1.4)
-    ax.plot(z_nc, -r_nc, 'k-', lw=1.4)
+    ax.fill_between(z_nc, -r_nc, r_nc, color='#94A3B8', ec='k', lw=1.4)  # 錐身壁厚 4 mm
+    ax.fill_between(z_nc, -np.clip(r_nc - 4, 0, None), np.clip(r_nc - 4, 0, None), color='#FFFFFF', ec='none')
     ax.add_patch(patches.Rectangle((179, -77), 2693, 154, fc='none', ec='k', lw=1.4))
     ax.add_patch(patches.Rectangle((179, -75), 2693, 150, fc='#F8FAFC', ec='#64748B', lw=0.6, ls='--'))
     items = [
-        (179, 257, 73, '#CBD5E1', ''),
         (257, 385, 70, '#93C5FD', '航電'),
         (385, 399, 75, '#475569', ''),
         (399, 533, 68, '#FCA5A5', 'CO2'),
         (612, 912, 72, '#FDE68A', 'Ø2.32m主傘+Ø1.10m阻力傘'),
         (989, 999, 75, '#334155', ''),
         (1149, 1151, 75, '#334155', ''),
-        (1151, 1916, 74, '#E0E7FF', 'XPS 閉孔泡棉 (空腔 13.10 L)'),
+        (1151, 1916, 74, '#E0E7FF', 'PU-817 發泡 AB 膠 (空腔 13.10 L)'),
         (1918, 2878, 57, '#FDA4AF', 'Pioneer-10K 公版發動機 (15.30 kg)'),
     ]
     for z0, z1, r, col, lbl in items:
         ax.add_patch(patches.Rectangle((z0, -r), z1 - z0, 2 * r, fc=col, ec='#334155', lw=0.7, alpha=0.88))
         if lbl:
             ax.text((z0 + z1) / 2, 0, lbl, ha='center', va='center', fontsize=7, fontweight='bold', color='#0F172A')
-    # Nosecone ballast 0.30 kg (steel/brass, CG at Z=100 mm)
+    for y0 in (70.25, -74.75):  # 鼻錐肩部壁厚 4.5 mm
+        ax.add_patch(patches.Rectangle((179, y0), 78, 4.5, fc='#94A3B8', ec='k', lw=0.7))
+    # Nosecone ballast 0.60 kg (steel/brass, CG at Z=100 mm; block size schematic)
     ax.add_patch(patches.Rectangle((80, -24), 40, 48, fc='#64748B', ec='#0F172A', lw=1.0, zorder=5))
-    ax.annotate('鼻錐配重 0.30 kg\n(Z=100, 鋼/黃銅)', xy=(100, -24), xytext=(110, -210), ha='center', fontsize=7.2,
+    ax.annotate('鼻錐配重 0.60 kg\n(Z=100, 鋼/黃銅，外形示意)', xy=(100, -24), xytext=(110, -210), ha='center', fontsize=7.2,
                 fontweight='bold', color='#334155', arrowprops=dict(arrowstyle='->', color='#334155'))
     # Non-sealed payload bay (Z=999..1149, ID 150 mm) with 3 independent waterproof boxes
     ax.add_patch(patches.Rectangle((999, -75), 150, 150, fc='#ECFDF5', ec='#059669', lw=0.8, ls='--', alpha=0.55))
@@ -124,36 +152,35 @@ def make_02():
     ax.text(1074, -31, '電池盒', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#4C1D95')
     # 2xØ4.0 mm vent/drain holes at Z=1,074 mm on payload bay shell
     ax.plot([1074, 1074], [76, -76], 'o', color='#DC2626', ms=4.2, zorder=6)
-    # Engine bay annular XPS foam (5.00 L)
+    # Engine bay annular PU-817 AB foam (5.00 L)
     ax.add_patch(patches.Rectangle((1918, 57), 657, 18, fc='#E0E7FF', ec='#4338CA', lw=0.6, alpha=0.85))
     ax.add_patch(patches.Rectangle((1918, -75), 657, 18, fc='#E0E7FF', ec='#4338CA', lw=0.6, alpha=0.85))
-    ax.annotate('頭錐肩部78mm', xy=(218, 73), xytext=(140, 185), ha='center', fontsize=7.5,
+    ax.annotate('自印 PA6-GF 鼻錐 約 0.423 kg EST\n錐身 4 mm、肩部 4.5 mm×78 mm、8×M3', xy=(218, 73), xytext=(135, 185), ha='center', fontsize=7.5,
                 arrowprops=dict(arrowstyle='->', color='#0F172A'))
-    ax.annotate('新下隔板 139g\n(受力側14mm, 4.50kN)', xy=(392, 75), xytext=(445, 225), ha='center', fontsize=7.5,
+    ax.annotate('新下隔板 139 g (受力側 14 mm, 4.50 kN)\n增重約 +54 g 列 V12，未計入 CG', xy=(392, 75), xytext=(520, 265), ha='center', fontsize=7.5,
                 arrowprops=dict(arrowstyle='->', color='#0F172A'))
     ax.annotate('10mm前隔板\n(Z=989)', xy=(994, 75), xytext=(835, 195), ha='center', fontsize=7.5,
                 arrowprops=dict(arrowstyle='->', color='#0F172A'))
-    ax.annotate('不密封酬載艙 (Z=999–1,149)\n三獨立防水盒＋2×Ø4.0 mm 洩壓排水孔', xy=(1074, 77), xytext=(1260, 225),
+    ax.annotate('不密封酬載艙 (Z=999–1,149)\n三獨立防水盒（擺位暫定）＋2×Ø4.0 mm 洩壓排水孔', xy=(1074, 77), xytext=(1290, 225),
                 ha='center', fontsize=7.5, fontweight='bold', color='#B91C1C',
                 arrowprops=dict(arrowstyle='->', color='#DC2626'))
     ax.annotate('2mm後隔板 (Z=1,149)', xy=(1150, -75), xytext=(1160, -205), ha='center', fontsize=7.5,
                 arrowprops=dict(arrowstyle='->', color='#0F172A'))
-    ax.annotate('環隙 XPS 泡棉 (5.00 L；全箭 XPS 合計 18.10 L)', xy=(2246, -66), xytext=(2246, -195), ha='center', fontsize=7.5,
+    ax.annotate('環隙發泡 AB 膠 (5.00 L；全箭 18.10 L，約 1.19 kg EST，總量上限 1.30 kg)', xy=(2246, -66), xytext=(2246, -195), ha='center', fontsize=7.5,
                 color='#3730A3', arrowprops=dict(arrowstyle='->', color='#4338CA'))
-    ax.axvline(1858.0, color='#DC2626', ls='-.', lw=1.2)
-    ax.text(1858.0, 235, '起飛 CG = 1,858.0 mm (V10)', color='#DC2626', fontsize=8, ha='center', fontweight='bold',
+    ax.axvline(1854.5, color='#DC2626', ls='-.', lw=1.2)
+    ax.text(1854.5, 235, '起飛 CG = 1,854.5 mm (V11)', color='#DC2626', fontsize=8, ha='center', fontweight='bold',
             bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='#FCA5A5', alpha=0.92))
     ax.set_xlim(-100, 3000)
     ax.set_ylim(-365, 355)
     ax.set_xlabel('軸向座標 Z (mm)')
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax, 'SYS.4', '全箭內部配置縱剖面圖（2026-12-26 V10 改版）',
-                        '鼻錐配重 0.30 kg、雙飛控、新下隔板 (139g)、傘艙 (Ø1.10 m 阻力傘+Ø2.32 m 主傘)、不密封酬載艙、XPS 18.10 L',
+    add_title_and_scale(ax, 'SYS.4', '全箭內部配置縱剖面圖（V11）',
+                        '起飛 27.827 kg／乾重 12.527 kg | 配重 0.60 kg、雙飛控、新下隔板、傘艙 (Ø1.10 m 阻力傘+Ø2.32 m 主傘)、不密封酬載艙、發泡 AB 膠 18.10 L',
                         '比例 1:9 (實物等比)', 400, 50, -305)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '02_SYS4_內部配置圖.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '02_SYS4_內部配置圖.png')
 
 
 # 3. STR.19、SYS.15 耦合段 + 第8項 78mm vs 77mm (True Scale ~1:2)
@@ -162,19 +189,19 @@ def make_03():
     z_nc = np.linspace(0, 179, 40)
     r_nc = 77 * (z_nc / 179) ** 0.75
     ax1.fill_between(z_nc, -r_nc, r_nc, color='#E2E8F0', ec='#1E293B', lw=1.4)
-    ax1.add_patch(patches.Rectangle((179, 73.0), 78, 1.75, fc='#94A3B8', ec='#1E293B', lw=1.0))
-    ax1.add_patch(patches.Rectangle((179, -74.75), 78, 1.75, fc='#94A3B8', ec='#1E293B', lw=1.0))
+    ax1.add_patch(patches.Rectangle((179, 70.25), 78, 4.5, fc='#94A3B8', ec='#1E293B', lw=1.0))
+    ax1.add_patch(patches.Rectangle((179, -74.75), 78, 4.5, fc='#94A3B8', ec='#1E293B', lw=1.0))
     ax1.add_patch(patches.Rectangle((179, 75.0), 180, 2.0, fc='#BFDBFE', ec='#1D4ED8', lw=1.0))
     ax1.add_patch(patches.Rectangle((179, -77.0), 180, 2.0, fc='#BFDBFE', ec='#1D4ED8', lw=1.0))
-    ax1.plot([218, 218], [68, 82], 'r-', lw=2.2)
-    ax1.plot([218, 218], [-82, -68], 'r-', lw=2.2)
-    ax1.text(225, 92, 'M3 徑向螺栓直接鎖箭身外殼\n(1.5mm需8顆 / 2.0mm需6顆)', ha='center', fontsize=8, color='#DC2626', fontweight='bold')
-    draw_dim(ax1, 179, -77, 257, -77, '頭錐 v7 插接段重疊 = 78.0 mm (規範 >= 0.5D = 77.0 mm，僅多 1.0 mm！)', offset=-28)
-    ax1.axvline(179 + 77, color='#059669', ls='--', lw=1.1)
+    ax1.plot([218, 218], [67, 82], 'r-', lw=2.2)
+    ax1.plot([218, 218], [-82, -67], 'r-', lw=2.2)
+    ax1.text(205, 92, '8 顆 M3（每 45°）徑向鎖箭身外殼\n自印 PA6-GF 肩部厚 4.5 mm（內徑 140.5 mm）；孔壁 SF 乾 3.61／吸濕 2.17', ha='center', fontsize=8, color='#DC2626', fontweight='bold')
+    draw_dim(ax1, 179, -77, 257, -77, '鼻錐插接段重疊 = 78.0 mm (規範 >= 0.5D = 77.0 mm，僅多 1.0 mm！)', offset=-28)
+    ax1.axvline(179 + 77, ymin=0.27, ymax=0.83, color='#059669', ls='--', lw=1.1)
     ax1.text(179 + 77, 20, '0.5D=77mm', color='#059669', fontsize=7.5, ha='right', rotation=90)
-    ax1.set_xlim(-20, 390)
-    ax1.set_ylim(-145, 130)
-    add_title_and_scale(ax1, 'STR.19 / SYS.15 (A)', '頭錐 v7 可滑動介面重疊（Z = 179 ~ 257 mm）', '', '比例 1:1.6 (實物等比)', 50, -5, -130)
+    ax1.set_xlim(-110, 480)
+    ax1.set_ylim(-185, 130)
+    add_title_and_scale(ax1, 'STR.19 / SYS.15 (A)', '鼻錐可滑動介面重疊（Z = 179 ~ 257 mm）', '', '比例 1:1.6 (實物等比)', 50, -60, -168)
     ax1.grid(True, ls=':', alpha=0.4)
 
     ax2.add_patch(patches.Rectangle((430, 75), 182, 2, fc='#BFDBFE', ec='#1D4ED8', lw=1.0))
@@ -183,17 +210,16 @@ def make_03():
     ax2.add_patch(patches.Rectangle((612, -77), 182, 2, fc='#FDE68A', ec='#B45309', lw=1.0))
     ax2.add_patch(patches.Rectangle((533, 73), 158, 1.5, fc='#86EFAC', ec='#15803D', lw=1.0))
     ax2.add_patch(patches.Rectangle((533, -74.5), 158, 1.5, fc='#86EFAC', ec='#15803D', lw=1.0))
-    draw_dim(ax2, 533, 77, 612, 77, '上重疊 79.0 mm\n(>=77.5 正公差)', offset=20, color='#15803D')
-    draw_dim(ax2, 612, 77, 691, 77, '下重疊 79.0 mm\n(>=77.5 正公差)', offset=20, color='#15803D')
+    draw_dim(ax2, 533, 77, 612, 77, '上重疊 79.0\n(>=77.5)', offset=20, color='#15803D')
+    draw_dim(ax2, 612, 77, 691, 77, '下重疊 79.0\n(>=77.5)', offset=20, color='#15803D')
     draw_dim(ax2, 533, -77, 691, -77, '對稱耦合管總長 158.0 mm (雙側各 79.0 mm >= 0.5D=77 mm 合格)', offset=-28)
-    ax2.set_xlim(410, 820)
-    ax2.set_ylim(-145, 130)
+    ax2.set_xlim(325, 915)
+    ax2.set_ylim(-185, 130)
     ax2.set_xlabel('軸向座標 Z (mm，以耦合段 #1 Z=612 mm 為例；#2 Z=912、#3 Z=1,912 mm 同構型)')
-    add_title_and_scale(ax2, 'STR.19 / SYS.15 (B)', '艙段玻纖耦合管（OD 149 / ID 146 / t 1.5 mm）', '', '比例 1:1.6 (實物等比)', 50, 425, -130)
+    add_title_and_scale(ax2, 'STR.19 / SYS.15 (B)', '艙段玻纖耦合管（OD 149 / ID 146 / t 1.5 mm）', '', '比例 1:1.6 (實物等比)', 50, 375, -168)
     ax2.grid(True, ls=':', alpha=0.4)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '03_STR19_SYS15_耦合段與可滑動介面.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '03_STR19_SYS15_耦合段與可滑動介面.png')
 
 
 # 4. STR.1 箭尾介面圖 (True Scale ~1:4)
@@ -225,9 +251,8 @@ def make_04():
     add_title_and_scale(ax, 'STR.1', '箭尾與公版推進系統介面圖（依附件 16 STEP）',
                         'Pioneer-10K 包圍盒 988x127 mm | 8xM5 鎖固 | 質心距底部 442 mm | 26 層 T300 尾翼+三固鎖環',
                         '比例 1:4 (實物等比)', 200, 1920, -180)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '04_STR1_箭尾介面圖.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '04_STR1_箭尾介面圖.png')
 
 
 # 5. STR.4 定心環位置 (True Scale ~1:4)
@@ -237,7 +262,7 @@ def make_05():
     ax.add_patch(patches.Rectangle((1912, -77), 960, 2, fc='#E2E8F0', ec='#1E293B', lw=1.2))
     ax.add_patch(patches.Rectangle((1918, -54.75), 954, 109.5, fc='#FECACA', ec='#991B1B', lw=1.2))
     ax.axvline(2430, color='#DC2626', ls='--', lw=1.4)
-    ax.text(2430, 120, '發動機質心 Z = 2,430 mm\n(規範要求至少 2 組定心環於此前方)', color='#DC2626', ha='center', fontsize=8.5, fontweight='bold')
+    ax.text(2445, 125, '發動機質心 Z = 2,430 mm\n(規範要求至少 2 組定心環於此前方)', color='#DC2626', ha='left', fontsize=8.5, fontweight='bold')
     for zc, name in [(1995, '前定心環 #1\nZ=1,995 mm'), (2320, '中定心環 #2\nZ=2,320 mm')]:
         ax.add_patch(patches.Rectangle((zc, 55.25), 12, 19.75, fc='#2563EB', ec='#1E3A8A', lw=1.1))
         ax.add_patch(patches.Rectangle((zc, -75.0), 12, 19.75, fc='#2563EB', ec='#1E3A8A', lw=1.1))
@@ -252,9 +277,8 @@ def make_05():
     add_title_and_scale(ax, 'STR.4', '發動機段定心環位置與熱膨脹間隙圖',
                         '6061-T6 定心環 x2 組位於質心前方 (Z < 2,430 mm)，並用機械鎖固避免 DP490 高溫軟化',
                         '比例 1:4 (實物等比)', 200, 1910, -170)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '05_STR4_定心環位置.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '05_STR4_定心環位置.png')
 
 
 # 6. STR.7 滑塊與航電開關位置 (True Scale ~1:9)
@@ -268,13 +292,14 @@ def make_06():
         ax.add_patch(patches.Rectangle((zb - 8, 77), 16, 15, fc='#0F172A', ec='k'))
         ax.annotate(lbl, xy=(zb, 92), xytext=(zb - 120 if zb > 2000 else zb, 195), ha='center', fontsize=8, fontweight='bold',
                     arrowprops=dict(arrowstyle='->', color='#0F172A'))
-    ax.axvline(1858.0, color='#DC2626', ls='-.', lw=1.4)
-    ax.text(1858.0, -195, '起飛 CG = 1,858.0 mm (V10，上限 1,875 mm，分居上下滑塊之間，合格)', color='#DC2626', ha='center', fontsize=8, fontweight='bold')
+    ax.axvline(1854.5, color='#DC2626', ls='-.', lw=1.4)
+    ax.text(1854.5, -195, '起飛 CG = 1,854.5 mm (V11，上限 1,875 mm，分居上下滑塊之間，合格)', color='#DC2626', ha='center', fontsize=8, fontweight='bold',
+            bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='#FCA5A5'))
     ax.add_patch(patches.Rectangle((290, -77), 45, 16, fc='#2563EB', ec='k'))
-    ax.annotate('航電 Safe/Arm 實體開關 & RBF (Z=290~350)', xy=(312, -77), xytext=(460, -210), ha='center', fontsize=8, color='#1D4ED8',
+    ax.annotate('航電 Safe/Arm 實體開關 & RBF (Z=290~350，開孔位置暫定)', xy=(312, -77), xytext=(460, -210), ha='center', fontsize=8, color='#1D4ED8',
                 arrowprops=dict(arrowstyle='->', color='#1D4ED8'))
     ax.add_patch(patches.Rectangle((1040, -77), 30, 14, fc='#16A34A', ec='k'))
-    ax.annotate('酬載實體開關 C&K 7101K2ZBE (開孔+防水帽) & XT30', xy=(1055, -77), xytext=(1100, -260), ha='center', fontsize=8, color='#15803D',
+    ax.annotate('酬載實體開關 C&K 7101K2ZBE (開孔+防水帽，位置暫定) & XT30', xy=(1055, -77), xytext=(1100, -260), ha='center', fontsize=8, color='#15803D',
                 arrowprops=dict(arrowstyle='->', color='#15803D'))
     ax.set_xlim(-60, 2980)
     ax.set_ylim(-350, 340)
@@ -284,9 +309,8 @@ def make_06():
     add_title_and_scale(ax, 'STR.7', '軌道滑塊與航電／酬載開關位置配置圖',
                         '滑塊採公版+M6鞍型墊圈與金屬背板 (0°方位) | 開關位於 180°/90° 側完全避讓發射架導軌',
                         '比例 1:9 (實物等比)', 400, 50, -300)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '06_STR7_滑塊與航電開關位置.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '06_STR7_滑塊與航電開關位置.png')
 
 
 # 7. PAY.8 不密封酬載艙、三防水盒配置與 2xØ4.0 mm 洩壓孔 (True Scale ~1:1.6, 雙視圖)
@@ -346,7 +370,7 @@ def make_07():
     ax1.grid(True, ls=':', alpha=0.4)
     add_title_and_scale(ax1, 'PAY.8 (A)', '不密封酬載艙縱剖面與洩壓孔配置',
                         '三獨立剛性防水盒＋2×Ø4.0 mm 洩壓排水孔（無側壁維修口）',
-                        '比例 1:1.6 (實物等比)', 40, 950, -138)
+                        '比例 1:1.6 (實物等比)', 40, 962, -138)
 
     # --- Right Panel: X-Y Cross Section at Z=1,074 mm (True Scale) ---
     outer_c = patches.Circle((0, 0), 77.0, fc='#CBD5E1', ec='#1E293B', lw=1.2)
@@ -379,36 +403,36 @@ def make_07():
     ax2.annotate('', xy=(76 * np.cos(-3 * np.pi / 4), 76 * np.sin(-3 * np.pi / 4)),
                  xytext=(-74, -88), arrowprops=dict(arrowstyle='->', color='#DC2626'))
     ax2.text(-74, -93, '對向 Ø4.0 mm 孔', ha='center', va='top', fontsize=7.3, color='#B91C1C', fontweight='bold')
-    ax2.text(-20, 86, '+Y 漂浮朝天側 (GPS 出水 +105–109 mm)', ha='center', fontsize=7.4, fontweight='bold', color='#9A3412')
-    ax2.text(10, -108, '-Y 重心置底 (自扶正力矩 +0.082 N·m)', ha='center', fontsize=7.4, color='#5B21B6')
+    ax2.text(-20, 86, '+Y 漂浮朝天側 (GPS 出水高度 V11 未重算)', ha='center', fontsize=7.4, fontweight='bold', color='#9A3412')
+    ax2.text(10, -108, '-Y 重心置底 (自扶正力矩 V11 未重算)', ha='center', fontsize=7.4, color='#5B21B6')
     ax2.set_xlim(-126, 128)
     ax2.set_ylim(-152, 148)
     ax2.set_xlabel('橫向 X (mm，OD 154 / ID 150 mm)')
     ax2.set_ylabel('橫向 Y (mm)')
     ax2.grid(True, ls=':', alpha=0.4)
     add_title_and_scale(ax2, 'PAY.8 (B)', '橫截面三防水盒與穿殼開關配置',
-                        '三層互不干涉 (餘裕 >= 1.5 mm)；C&K 7101K2ZBE 穿殼開孔取代磁簧',
-                        '比例 1:1.6 (等比)', 40, -116, -138)
+                        '三層互不干涉 (餘裕 >= 1.5 mm，暫定)；C&K 7101K2ZBE 穿殼開孔取代磁簧',
+                        '比例 1:1.6 (等比)', 40, -106, -138)
 
     fig.text(0.5, 0.015,
-             '2026-12-26 改版說明：取消 O-ring、ePTFE 透氣閥與磁簧 SW200；三獨立防水盒壁厚 >= 2.5 mm 免開透氣孔；酬載電源改穿殼 C&K 7101K2ZBE＋IP67 帽。',
+             '防水盒尺寸與擺位暫定，結構組 1/7 定案：POF 盒 125×80×30 mm 經查裝不下板子與接頭，另有轉 90° 的初稿待確認。\n取消 O-ring、ePTFE 透氣閥與磁簧 SW200；三獨立防水盒壁厚 >= 2.5 mm 免開透氣孔；酬載電源改穿殼 C&K 7101K2ZBE＋IP67 帽。',
              ha='center', va='bottom', fontsize=8.5, color='#334155',
              bbox=dict(boxstyle='round,pad=0.35', fc='#FEF3C7', ec='#D97706'))
     plt.tight_layout(rect=[0, 0.06, 1, 1])
-    plt.savefig(os.path.join(OUT_DIR, '07_PAY8_艙段開口與密封配置.png'), dpi=300)
-    plt.close()
+    save(fig, '07_PAY8_艙段開口與密封配置.png')
 
 
 # 8. PAY.5 應力釋放 (True Scale ~1:6)
 def make_08():
     fig, ax = plt.subplots(figsize=(15, 5.2), dpi=300)
     ax.add_patch(patches.Rectangle((1100, -77), 1780, 154, fc='#F8FAFC', ec='#1E293B', lw=1.2))
-    ax.add_patch(patches.Rectangle((1149, -77), 5, 154, fc='#64748B', ec='k'))
+    ax.add_patch(patches.Rectangle((1149, -75), 2, 150, fc='#64748B', ec='k'))
     ax.add_patch(patches.Rectangle((1145, 42), 18, 6, fc='#F59E0B', ec='#92400E'))
     ax.add_patch(patches.Rectangle((1145, -48), 18, 6, fc='#F59E0B', ec='#92400E'))
     ax.plot([1120, 2672, 2780], [45, 45, 150], 'g-', lw=2.0, label='量測光纖 (上尾翼)')
     ax.plot([1120, 2672], [-45, -45], 'b--', lw=2.0, label='參考光纖 (留於翼根殼體)')
     ax.add_patch(patches.Polygon([[2672, 77], [2762, 192], [2832, 192], [2872, 77]], fc='#CBD5E1', ec='k', alpha=0.6))
+    ax.add_patch(patches.Rectangle((1918, -54.75), 954, 109.5, fc='#FECACA', ec='#991B1B', lw=0.8, alpha=0.35))
     ax.annotate('Ø3.5 mm 灌膠階梯密封套管\n(DOWSIL 732 / DP490 應力釋放，R_bend = ∞)', xy=(1154, 48), xytext=(1350, 145),
                 fontsize=8, color='#92400E', fontweight='bold', arrowprops=dict(arrowstyle='->', color='#92400E'))
     ax.annotate('每隔 300 mm 設矽膠夾/RTV 點膠應力釋放\n避開馬達外殼高溫區 (PMMA Tg 約 100 °C)', xy=(1900, 45), xytext=(2000, 145),
@@ -421,48 +445,64 @@ def make_08():
     ax.set_xlabel('軸向座標 Z (mm)')
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax, 'PAY.5', 'POF 塑膠光纖出纖與沿箭體應力釋放圖',
-                        '軸向直穿出纖零彎曲 + 軟性灌膠套管 + 沿途固定釋放夾',
+    add_title_and_scale(ax, 'PAY.5', 'POF 塑膠光纖出纖與沿箭體應力釋放圖（走線示意）',
+                        '軸向直穿出纖 + 灌膠套管 + 沿途固定夾 | 發動機段 (半徑 54.75 mm) 光纖須走環隙，實際半徑待酬載組與結構組定',
                         '比例 1:6 (實物等比)', 200, 1500, -215)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '08_PAY5_光纖走線與應力釋放.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '08_PAY5_光纖走線與應力釋放.png')
 
 
-# 9. SYS.23 識別標記 (True Scale ~1:3.5; 2026-12-26 尾翼補隊伍編號 311)
+# 9. SYS.23 識別標記（依規範 6.4.3 附圖：311 直排在每片尾翼前方的箭身上）
 def make_09():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 5.2), dpi=300, gridspec_kw={'width_ratios': [1.35, 1.0]})
-    ax1.add_patch(patches.Rectangle((912, -77), 1000, 154, fc='#FFFFFF', ec='#1E293B', lw=1.4))
-    ax1.add_patch(patches.Rectangle((1210, -32.5), 400, 65, fc='none', ec='#94A3B8', ls=':', lw=0.8))
-    ax1.text(1412, 0, 'RAPTOR', ha='center', va='center', fontsize=34, fontweight='bold', color='#0F172A', family='DejaVu Sans')
-    draw_dim(ax1, 1210, -32.5, 1210, 32.5, '字高 65 mm\n(>=50 mm)', offset=-95, vertical=True)
-    ax1.text(1412, -135, '筆劃 >= 8.0 mm (設計 10 mm) | 箭身白色底漆區隊名：RAPTOR',
-             ha='center', fontsize=8.0, color='#DC2626', fontweight='bold')
-    ax1.set_xlim(880, 1940)
-    ax1.set_ylim(-185, 145)
-    ax1.set_xlabel('軸向座標 Z (mm)')
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(16, 9.6), dpi=300, gridspec_kw={'height_ratios': [1.0, 1.35]})
+    z_nc = np.linspace(0, 179, 50)
+    r_nc = 77 * (z_nc / 179) ** 0.75
+    ax1.fill_between(z_nc, -r_nc, r_nc, color='#F97316', ec='#1E293B', lw=1.2)
+    ax1.add_patch(patches.Rectangle((179, -77), 2693, 154, fc='#FFFFFF', ec='#1E293B', lw=1.2))
+    for zb, w in [(612, 80), (1912, 80), (2672, 200)]:
+        ax1.add_patch(patches.Rectangle((zb, -77), w, 154, fc='#F97316', ec='#1E293B', lw=0.8, alpha=0.9))
+    for sg in (1, -1):
+        ax1.add_patch(patches.Polygon([[2672, sg * 77], [2762, sg * 192], [2832, sg * 192], [2872, sg * 77]], fc='#F97316', ec='#1E293B', lw=1.0))
+    ax1.axvline(612, color='#DC2626', ls='--', lw=1.2)
+    ax1.text(625, 215, '分離面 Z=612（暫定，1/7 定案；若改在鼻錐底部，鼻錐也要標）', color='#DC2626', ha='left', fontsize=8, fontweight='bold')
+    w_up = real_text(ax1, 'RAPTOR', 395, 30, 50)
+    real_text(ax1, '311', 395, -30, 50)
+    w_dn = real_text(ax1, 'RAPTOR 311', 1300, 0, 65)
+    for k, d in enumerate('311'):
+        real_text(ax1, d, 2505 + k * 58, 0, 50, rot=90)
+    draw_dim(ax1, 395 - w_up / 2, -55, 395 + w_up / 2, -55, f'上段兩行：字高 50 mm，長約 {w_up:.0f} mm', offset=-65)
+    draw_dim(ax1, 1300 - w_dn / 2, -32, 1300 + w_dn / 2, -32, f'下段：字高 65 mm，長約 {w_dn:.0f} mm', offset=-88)
+    ax1.set_xlim(-60, 2990)
+    ax1.set_ylim(-330, 290)
     ax1.set_ylabel('徑向 R (mm)')
     ax1.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax1, 'SYS.23 (A)', '箭身隊伍識別標記', '字高 >= 50 mm、筆劃 >= 8 mm',
-                        '比例 1:3.5 (等比)', 100, 912, -160)
+    add_title_and_scale(ax1, 'SYS.23 (A)', '全箭識別標記配置（提案，結構組 1/7 定案）',
+                        '規範 6.4.1：隊名與編號在每個可分離段都要重複標示（分離面前後各一組）', '比例 1:9 (實物等比)', 400, 50, -285)
 
-    # Right panel: Fin team ID "311" (Rule 6.4.3: every fin, height >= 50 mm, stroke >= 8 mm)
-    ax2.add_patch(patches.Polygon([[0, 0], [90, 115], [160, 115], [200, 0]], fc='#F97316', ec='#0F172A', lw=1.4))
-    ax2.add_patch(patches.Rectangle((65, 25), 95, 55, fc='none', ec='#FFFFFF', ls=':', lw=0.9))
-    ax2.text(112, 52, '311', ha='center', va='center', fontsize=28, fontweight='bold', color='#FFFFFF', family='DejaVu Sans')
-    draw_dim(ax2, 65, 25, 65, 80, '字高 55 mm\n(>=50 mm)', offset=-45, vertical=True)
-    ax2.text(105, -52, '規範 6.4.3：每片尾翼加印隊伍編號 311\n(字高 >= 50 mm、筆劃 >= 8 mm、豎立可讀)',
-             ha='center', fontsize=8.0, color='#B91C1C', fontweight='bold')
-    ax2.set_xlim(-50, 235)
-    ax2.set_ylim(-85, 155)
-    ax2.set_xlabel('翼根弦長方向 (mm，根弦 200 / 梢弦 70 / 展長 115)')
-    ax2.set_ylabel('翼展 Y (mm)')
+    # (B) 尾翼前方箭身：正對一片尾翼看，鼻錐在左，豎立時由上往下讀 3、1、1
+    ax2.add_patch(patches.Rectangle((2380, -77), 292, 154, fc='#FFFFFF', ec='#1E293B', lw=1.3))
+    ax2.add_patch(patches.Rectangle((2672, -77), 200, 154, fc='#F97316', ec='#1E293B', lw=1.0, alpha=0.9))
+    for sg in (1, -1):
+        ax2.add_patch(patches.Polygon([[2672, sg * 77], [2762, sg * 192], [2832, sg * 192], [2872, sg * 77]], fc='#F97316', ec='#1E293B', lw=1.1))
+    ax2.add_patch(patches.Rectangle((2672, -1.6), 200, 3.2, fc='#334155', ec='#0F172A', lw=0.8))
+    ax2.text(2772, 12, '正對的尾翼（側緣）', ha='center', fontsize=8, fontweight='bold', color='#0F172A')
+    w3 = 0
+    for k, d in enumerate('311'):
+        w3 = max(w3, real_text(ax2, d, 2505 + k * 58, 0, 50, rot=90))
+    draw_dim(ax2, 2480, -w3 / 2, 2530, -w3 / 2, '每字高 50 mm', offset=-75, fontsize=8)
+    draw_dim(ax2, 2480, w3 / 2, 2646, w3 / 2, '三字含 8 mm 間隔 166 mm', offset=80, fontsize=8)
+    draw_dim(ax2, 2646, -w3 / 2, 2672, -w3 / 2, '26', offset=-75, fontsize=8)
+    ax2.annotate('', xy=(2392, 0), xytext=(2452, 0), arrowprops=dict(arrowstyle='->', color='#1D4ED8', lw=1.6))
+    ax2.text(2424, 10, '鼻錐（豎立時朝上）', ha='center', fontsize=8, color='#1D4ED8', fontweight='bold')
+    ax2.text(2895, 60, '規範 6.4.3 與附圖：\n每片尾翼前方的箭身標 311，\n由前到後直排，字頂朝鼻錐，\n4 片尾翼共 4 組，每 90° 一組。\n\n字高 >= 50 mm、筆劃 >= 8 mm，\n黑字白底。', fontsize=9, color='#B91C1C', fontweight='bold', va='center')
+    ax2.set_xlim(2300, 3110)
+    ax2.set_ylim(-215, 215)
+    ax2.set_xlabel('軸向座標 Z (mm)')
+    ax2.set_ylabel('橫向 (mm)')
     ax2.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax2, 'SYS.23 (B)', '尾翼隊伍編號 311 標記', '2026-12-24 定案：4 片尾翼兩面高對比標示',
-                        '比例 1:2 (等比)', 50, -35, -75)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '09_SYS23_識別標記.png'), dpi=300)
-    plt.close()
+    add_title_and_scale(ax2, 'SYS.23 (B)', '尾翼前方箭身的隊伍編號 311（正對尾翼看）', '', '比例 1:3 (實物等比)', 100, 2335, -195)
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '09_SYS23_識別標記.png')
 
 
 # 10. STR.10 塗裝規劃 (True Scale ~1:9)
@@ -489,9 +529,8 @@ def make_10():
     add_title_and_scale(ax, 'STR.10', '全箭塗裝與高可視識別配色規劃圖',
                         '白底＋螢光橘紅識別帶（符合規範禁藍/綠/棕/迷彩要求）',
                         '比例 1:9 (實物等比)', 400, 50, -300)
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, '10_STR10_塗裝規劃.png'), dpi=300)
-    plt.close()
+    plt.tight_layout(rect=[0, 0.025, 1, 1])
+    save(fig, '10_STR10_塗裝規劃.png')
 
 
 if __name__ == '__main__':

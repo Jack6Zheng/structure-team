@@ -497,8 +497,21 @@ def draw_livery(ax, z0=0.0, z1=2872.0):
     ax.add_patch(patches.Rectangle((2672, -1.6), 200, 3.2, fc='#6B7280', ec='#0F172A', lw=0.5, zorder=5))
 
 
+def side_letter(ax, ch, z, height, color):
+    """字母貼在圓柱面後的側視投影：橫向弧長 s 投影成 77·sin(s/77)。"""
+    prop = FontProperties(family='DejaVu Sans', weight='bold')
+    o = TextPath((0, 0), 'O', size=100, prop=prop).get_extents()
+    tp = TextPath((0, 0), ch, size=100, prop=prop)
+    b = tp.get_extents()
+    path = Affine2D().translate(-(b.x0 + b.x1) / 2, -b.y0).scale(78 / o.width, height / b.height).transform_path(tp)
+    path = path.interpolated(12) if not np.isin(path.codes, (3, 4)).any() else path
+    v = path.vertices.copy()
+    out = np.column_stack([z + height / 2 - v[:, 1], 77 * np.sin(v[:, 0] / 77)])
+    ax.add_patch(patches.PathPatch(type(path)(out, path.codes), fc=color, ec='none', zorder=7))
+
+
 def draw_marks(ax):
-    # 隊徽、ROCAFA、RAPTOR 都在最前面（隊長 2026-12-27）；字不跨 Z=612 分離面，後段留給贊助商
+    # 隊徽、ROCAFA、RAPTOR 都在最前面（隊長 2026-12-27）；後段留給贊助商
     ax.add_patch(patches.Ellipse((253.5, 0), 135, 118, fc='#0B0B0B', ec='none', zorder=5))
     if os.path.exists(EMBLEM):
         im = plt.imread(EMBLEM)
@@ -510,12 +523,13 @@ def draw_marks(ax):
         pic.set_clip_path(patches.Ellipse((253.5, 0), 135, 118, transform=ax.transData))
     else:
         ax.text(253.5, 0, '隊徽', color='white', ha='center', va='center', fontsize=8, zorder=6)
-    for word, z0, c in (('ROCAFA', 331, WHITE), ('RAPTOR', 627, INK)):  # 逐字直排，字頂朝鼻錐，豎立時由上往下讀
+    # 逐字直排，字頂朝鼻錐；字寬約 78 mm（圓周 ±29°），單側看得到完整字母。接縫 Z=612、912 落在字母間隔
+    for word, z0, c in (('ROCAFA', 333, WHITE), ('RAPTOR', 846, INK)):
         for k, ch in enumerate(word):
-            real_text(ax, ch, z0 + 20 + k * 46, 0, 40, rot=90, color=c)
+            side_letter(ax, ch, z0 + 31 + k * 71, 62, c)
     for k, d in enumerate('311'):
         real_text(ax, d, 2360 + k * 58, 0, 50, rot=90, color=INK)
-    for a, b in ((932, 1842), (1932, 2315)):
+    for a, b in ((1292, 1842), (1932, 2315)):
         ax.add_patch(patches.Rectangle((a, -58), b - a, 116, fc='none', ec='#475569', lw=1.1, ls='--', zorder=7))
         ax.text((a + b) / 2, 0, f'贊助商 Logo 區\n長 {b - a} mm', ha='center', va='center', fontsize=9, fontweight='bold',
                 color='#475569', zorder=7, clip_on=True)
@@ -531,15 +545,16 @@ def make_09():
     ax1.set_aspect('equal')
     draw_dim(ax1, 186, -70, 321, -70, '隊徽 Ø135', offset=-50)
     ax1.axvline(612, color='#DC2626', ls='--', lw=1.1, zorder=8)
-    ax1.text(620, 215, '分離面 Z=612（字不跨過）', color='#DC2626', fontsize=8, fontweight='bold')
-    draw_dim(ax1, 331, -32, 601, -32, 'ROCAFA 直排\n每字高 40、全長 270', offset=-88)
-    draw_dim(ax1, 627, -32, 897, -32, 'RAPTOR 直排\n每字高 40、全長 270', offset=-88)
+    ax1.text(620, 235, '分離面 Z=612（落在字母之間）', color='#DC2626', fontsize=8, fontweight='bold')
+    draw_dim(ax1, 333, -40, 750, -40, 'ROCAFA 直排\n每字 62 高 × 78 寬、全長 417', offset=-80)
+    draw_dim(ax1, 846, -40, 1263, -40, 'RAPTOR 直排\n每字 62 高 × 78 寬、全長 417', offset=-80)
+    draw_dim(ax1, 750, 40, 846, 40, '間隔 96', offset=65)
     ax1.annotate('隊伍編號 311（只放這裡，4 片尾翼前方各一組）', xy=(2418, 77), xytext=(2300, 215), ha='center', fontsize=8.5,
                  fontweight='bold', color='#B91C1C', arrowprops=dict(arrowstyle='->', color='#B91C1C'))
     ax1.set_ylabel('徑向 R (mm)')
     ax1.grid(True, ls=':', alpha=0.4)
     add_title_and_scale(ax1, 'SYS.23 (A)', '全箭識別標記配置',
-                        '最前面：隊徽＋ROCAFA（航電段）、RAPTOR（傘艙段） | 酬載段與發動機段：贊助商 Logo | 尾翼前方箭身：311', '比例 1:9 (實物等比)', 400, 50, -285)
+                        '由前往後：隊徽、ROCAFA、RAPTOR、贊助商 Logo | 尾翼前方箭身：311', '比例 1:9 (實物等比)', 400, 50, -285)
 
     # (B) 正對一片尾翼看，鼻錐在左，豎立時由上往下讀 3、1、1
     ax2.set_xlim(1860, 3040)
@@ -572,7 +587,7 @@ def make_10():
     draw_livery(ax)
     draw_marks(ax)
     ax.set_aspect('equal')
-    for z, x, t in [(55, 90, '鼻錐尖：深藍'), (1200, 1200, '箭身前段：ROCAFA 粉（#F5A1A0）'), (1877, 1720, '深藍色環'),
+    for z, x, t in [(55, 90, '鼻錐尖：深藍'), (1000, 1000, '箭身前段：ROCAFA 粉（#F5A1A0）'), (1877, 1720, '深藍色環'),
                     (2010, 2140, '發動機段：白（#F6F4F2）'), (2600, 2560, '箭尾尖羽：粉、深藍、白')]:
         ax.annotate(t, xy=(z, 60 if z < 100 else 77), xytext=(x, 190 if z != 1877 else 130), ha='center', fontsize=8.5, fontweight='bold', color='#1E293B',
                     arrowprops=dict(arrowstyle='->', color='#1E293B'))

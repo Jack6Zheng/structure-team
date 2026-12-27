@@ -458,27 +458,19 @@ def make_08():
     save(fig, '08_PAY5_光纖走線與應力釋放.png')
 
 
-# 塗裝：沿用渲染圖 assets/render/render_rocket.py 的 AC 版（隊長 2026-12-20 選定、12-27 指定圖 09 照渲染圖）
+# 塗裝：只畫已定的部分（隊長 2026-12-27）。RAPTOR 之後的底色、分界線與箭尾花樣未定，留白
 PINK, NAVY, WHITE, INK = '#F5A1A0', '#14203D', '#F6F4F2', '#14203D'
 EMBLEM = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'render', '隊徽_圓形彩色_黑底.jpg')
 BAHN = r'C:\Windows\Fonts\bahnschrift.ttf'
 
 
 def draw_livery(ax, z0=0.0, z1=2872.0):
-    """側視投影：弧長 s = R·asin(y/R)，正面 s = 0 正對一片尾翼。"""
     rgb = lambda c: np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)]) / 255
     r = 77.0
     zz, yy = np.meshgrid(np.arange(z0, z1, 0.8), np.arange(-r, r, 0.4))
-    h = 2872.0 - zz  # 距箭尾
     img = np.empty(zz.shape + (4,))
     img[...] = np.append(rgb(PINK), 1.0)
-    img[h < 980, :3] = rgb(WHITE)
-    img[(h >= 980) & (h < 1010), :3] = rgb(NAVY)
-    q = 2 * np.pi * r / 4
-    a = np.abs((r * np.arcsin(yy / r) + q / 2) % q - q / 2)
-    for top, thick, c in [(215, None, NAVY), (262, 28, PINK), (318, 36, NAVY), (352, 16, PINK)]:
-        edge = top - a * 1.7
-        img[(h <= edge) & ((h > edge - thick) if thick else True), :3] = rgb(c)
+    img[zz > 1280, :3] = rgb('#FFFFFF')  # 未定，留白
     img[zz < 110, :3] = rgb(NAVY)
     img[np.abs(yy) > np.where(zz < 179, 77 * (np.clip(zz, 0, 179) / 179) ** 0.75, 77), 3] = 0
     ax.imshow(img, extent=(z0, z1, -r, r), origin='lower', interpolation='nearest', zorder=2)
@@ -510,7 +502,7 @@ def side_letter(ax, ch, z, height, color):
     ax.add_patch(patches.PathPatch(type(path)(out, path.codes), fc=color, ec='none', zorder=7))
 
 
-def draw_marks(ax):
+def draw_marks(ax, label_z=1600):
     # 隊徽、ROCAFA、RAPTOR 都在最前面（隊長 2026-12-27）；後段留給贊助商
     ax.add_patch(patches.Ellipse((253.5, 0), 135, 118, fc='#0B0B0B', ec='none', zorder=5))
     if os.path.exists(EMBLEM):
@@ -528,10 +520,10 @@ def draw_marks(ax):
         for k, ch in enumerate(word):
             side_letter(ax, ch, z0 + 31 + k * 71, 62, c)
     for k, d in enumerate('311'):
-        real_text(ax, d, 2360 + k * 58, 0, 50, rot=90, color=INK)
-    for a, b in ((1292, 1842), (1932, 2315)):
+        real_text(ax, d, 2521 + k * 58, 0, 50, rot=90, color=INK)
+    for a, b in ((1295, 2480),):
         ax.add_patch(patches.Rectangle((a, -58), b - a, 116, fc='none', ec='#475569', lw=1.1, ls='--', zorder=7))
-        ax.text((a + b) / 2, 0, f'贊助商 Logo 區\n長 {b - a} mm', ha='center', va='center', fontsize=9, fontweight='bold',
+        ax.text(label_z, 0, f'贊助商 Logo 區（整段可用，長 {b - a} mm）\n底色、分界線與花樣未定', ha='center', va='center', fontsize=9, fontweight='bold',
                 color='#475569', zorder=7, clip_on=True)
 
 
@@ -549,7 +541,7 @@ def make_09():
     draw_dim(ax1, 333, -40, 750, -40, 'ROCAFA 直排\n每字 62 高 × 78 寬、全長 417', offset=-80)
     draw_dim(ax1, 846, -40, 1263, -40, 'RAPTOR 直排\n每字 62 高 × 78 寬、全長 417', offset=-80)
     draw_dim(ax1, 750, 40, 846, 40, '間隔 96', offset=65)
-    ax1.annotate('隊伍編號 311（只放這裡，4 片尾翼前方各一組）', xy=(2418, 77), xytext=(2300, 215), ha='center', fontsize=8.5,
+    ax1.annotate('隊伍編號 311（緊貼尾翼前方，4 片各一組）', xy=(2579, 77), xytext=(2300, 215), ha='center', fontsize=8.5,
                  fontweight='bold', color='#B91C1C', arrowprops=dict(arrowstyle='->', color='#B91C1C'))
     ax1.set_ylabel('徑向 R (mm)')
     ax1.grid(True, ls=':', alpha=0.4)
@@ -560,13 +552,13 @@ def make_09():
     ax2.set_xlim(1860, 3040)
     ax2.set_ylim(-230, 225)
     draw_livery(ax2, 1862.0)
-    draw_marks(ax2)
+    draw_marks(ax2, 2195)
     ax2.set_xlim(1860, 3040)
     ax2.set_ylim(-230, 225)
     ax2.set_aspect('equal')
-    draw_dim(ax2, 2335, -20, 2385, -20, '每字高 50 mm', offset=-85, fontsize=8)
-    draw_dim(ax2, 2335, 20, 2501, 20, '三字含 8 mm 間隔 166 mm', offset=80, fontsize=8)
-    draw_dim(ax2, 2501, -20, 2672, -20, '距翼根前緣 171 mm', offset=-85, fontsize=8)
+    draw_dim(ax2, 2496, -20, 2546, -20, '每字高 50 mm', offset=-85, fontsize=8)
+    draw_dim(ax2, 2496, 20, 2662, 20, '三字含 8 mm 間隔 166 mm', offset=80, fontsize=8)
+    draw_dim(ax2, 2662, -20, 2672, -20, '10', offset=-85, fontsize=8)
     ax2.annotate('', xy=(1880, 112), xytext=(1980, 112), arrowprops=dict(arrowstyle='->', color='#1D4ED8', lw=1.6))
     ax2.text(1990, 112, '鼻錐（豎立時朝上）', va='center', fontsize=8.5, color='#1D4ED8', fontweight='bold')
     ax2.text(1885, 175, '規範 6.4.3 與附圖：每片尾翼前方的箭身標 311，由前到後直排，字頂朝鼻錐，每 90° 一組；字高 >= 50 mm、筆劃 >= 8 mm。',
@@ -587,17 +579,16 @@ def make_10():
     draw_livery(ax)
     draw_marks(ax)
     ax.set_aspect('equal')
-    for z, x, t in [(55, 90, '鼻錐尖：深藍'), (1000, 1000, '箭身前段：ROCAFA 粉（#F5A1A0）'), (1877, 1720, '深藍色環'),
-                    (2010, 2140, '發動機段：白（#F6F4F2）'), (2600, 2560, '箭尾尖羽：粉、深藍、白')]:
-        ax.annotate(t, xy=(z, 60 if z < 100 else 77), xytext=(x, 190 if z != 1877 else 130), ha='center', fontsize=8.5, fontweight='bold', color='#1E293B',
+    for z, x, t in [(55, 90, '鼻錐尖：深藍（照渲染圖）'), (1000, 1000, '前段：ROCAFA 粉（#F5A1A0）'), (1880, 1880, 'RAPTOR 之後：塗裝未定')]:
+        ax.annotate(t, xy=(z, 60 if z < 100 else 77), xytext=(x, 190), ha='center', fontsize=8.5, fontweight='bold', color='#1E293B',
                     arrowprops=dict(arrowstyle='->', color='#1E293B'))
     ax.text(2797, 215, '尾翼：碳纖原色', ha='center', fontsize=8.5, color='#1E293B', fontweight='bold')
-    ax.text(1650, -250, '規範 6.4.4 主色應為淺色調：粉與白符合。規範 6.4.5 強烈不建議任何藍色：深藍只用在鼻錐尖、色環與箭尾，可改成黑或深灰，待定。',
+    ax.text(1650, -250, '後段塗裝定案時：不可把 311 擠離尾翼前方，311 底色要有明顯對比（6.4.3）；主色用淺色調（6.4.4）；強烈不建議藍、綠、棕（6.4.5）。',
             ha='center', fontsize=8.5, bbox=dict(boxstyle='round', fc='#FEF3C7', ec='#D97706'))
     ax.set_xlabel('軸向座標 Z (mm)')
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax, 'STR.10', '全箭塗裝規劃圖', '配色照渲染圖：粉白雙色＋箭尾尖羽；標記位置見圖 09', '比例 1:9 (實物等比)', 400, 50, -300)
+    add_title_and_scale(ax, 'STR.10', '全箭塗裝規劃圖', '只畫已定的部分，後段留白；標記位置見圖 09', '比例 1:9 (實物等比)', 400, 50, -300)
     plt.tight_layout(rect=[0, 0.025, 1, 1])
     save(fig, '10_STR10_塗裝規劃.png')
 

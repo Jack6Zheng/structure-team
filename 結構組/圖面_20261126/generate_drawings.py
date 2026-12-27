@@ -31,13 +31,14 @@ def save(fig, name):
     plt.close(fig)
 
 
-def real_text(ax, text, x, y, height, rot=0, color='#0F172A'):
+def real_text(ax, text, x, y, height, rot=0, color='#0F172A', font=None):
     """以真實 mm 尺寸畫字（字高 height，中心 x, y），回傳未旋轉的字寬。"""
-    tp = TextPath((0, 0), text, size=100, prop=FontProperties(family='DejaVu Sans', weight='bold'))
+    tp = TextPath((0, 0), text, size=100, prop=FontProperties(fname=font) if font and os.path.exists(font)
+                  else FontProperties(family='DejaVu Sans', weight='bold'))
     b = tp.get_extents()
     k = height / b.height
     t = Affine2D().translate(-(b.x0 + b.x1) / 2, -(b.y0 + b.y1) / 2).scale(k).rotate_deg(rot).translate(x, y)
-    ax.add_patch(patches.PathPatch(t.transform_path(tp), fc=color, ec='none', zorder=6))
+    ax.add_patch(patches.PathPatch(t.transform_path(tp), fc=color, ec='none', zorder=7))
     return b.width * k
 
 
@@ -84,7 +85,7 @@ def make_01():
     r_nc = 77 * (z_nc / 179) ** 0.75
     ax.fill_between(z_nc, -r_nc, r_nc, color='#E2E8F0', ec='#1E293B', lw=1.3)
     segs = [
-        (179, 612, '#DBEAFE', '航電+CO2\n433'),
+        (179, 612, '#DBEAFE', '航電＋CO$_2$ 釋放機構\n433'),
         (612, 912, '#FEF3C7', '傘艙\n300'),
         (912, 1912, '#DCFCE7', '任務酬載+空腔段\n1,000 mm'),
         (1912, 2872, '#FEE2E2', '發動機段\n960 mm'),
@@ -123,9 +124,9 @@ def make_02():
     ax.add_patch(patches.Rectangle((179, -77), 2693, 154, fc='none', ec='k', lw=1.4))
     ax.add_patch(patches.Rectangle((179, -75), 2693, 150, fc='#F8FAFC', ec='#64748B', lw=0.6, ls='--'))
     items = [
-        (257, 385, 70, '#93C5FD', '航電'),
+        (179, 379, 69, '#93C5FD', '航電'),
         (385, 399, 75, '#475569', ''),
-        (399, 533, 68, '#FCA5A5', 'CO2'),
+        (399, 533, 68, '#FCA5A5', 'CO$_2$\n釋放機構'),
         (612, 912, 72, '#FDE68A', 'Ø2.32m主傘+Ø1.10m阻力傘'),
         (989, 999, 75, '#334155', ''),
         (1149, 1151, 75, '#334155', ''),
@@ -139,17 +140,22 @@ def make_02():
     for y0 in (70.25, -74.75):  # 鼻錐肩部壁厚 4.5 mm
         ax.add_patch(patches.Rectangle((179, y0), 78, 4.5, fc='#94A3B8', ec='k', lw=0.7))
     # Nosecone ballast 0.60 kg (steel/brass, CG at Z=100 mm; block size schematic)
-    ax.add_patch(patches.Rectangle((80, -24), 40, 48, fc='#64748B', ec='#0F172A', lw=1.0, zorder=5))
-    ax.annotate('鼻錐配重 0.60 kg\n(Z=100, 鋼/黃銅，外形示意)', xy=(100, -24), xytext=(110, -210), ha='center', fontsize=7.2,
+    ax.add_patch(patches.Rectangle((80, -24), 40, 48, fc='#E2E8F0', ec='#334155', lw=1.0, ls='--', zorder=5))
+    # 天線：鼻錐內、航電前方（隊長 2026-12-27；尺寸與位置未定，示意）
+    ax.plot([140, 179], [0, 0], color='#7C3AED', lw=2.2, zorder=6)
+    ax.plot([140, 140], [-22, 22], color='#7C3AED', lw=2.2, zorder=6)
+    ax.annotate('天線（鼻錐內，位置示意）', xy=(145, -22), xytext=(400, -165), ha='center', fontsize=7.5, fontweight='bold',
+                color='#6D28D9', arrowprops=dict(arrowstyle='->', color='#7C3AED'))
+    ax.annotate('配重（不一定會加，實秤後定）\nV11 分析用 0.60 kg、Z=100', xy=(100, -24), xytext=(110, -225), ha='center', fontsize=7.2,
                 fontweight='bold', color='#334155', arrowprops=dict(arrowstyle='->', color='#334155'))
     # Non-sealed payload bay (Z=999..1149, ID 150 mm) with 3 independent waterproof boxes
     ax.add_patch(patches.Rectangle((999, -75), 150, 150, fc='#ECFDF5', ec='#059669', lw=0.8, ls='--', alpha=0.55))
     ax.add_patch(patches.Rectangle((1009, 22), 130, 38, fc='#FDBA74', ec='#9A3412', lw=0.8, alpha=0.92))
-    ax.text(1074, 41, 'GPS盒', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#7C2D12')
+    ax.text(1074, 41, '公版 GPS', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#7C2D12')
     ax.add_patch(patches.Rectangle((1034, -15), 80, 30, fc='#86EFAC', ec='#166534', lw=0.8, alpha=0.92))
-    ax.text(1074, 0, 'POF盒', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#14532D')
+    ax.text(1074, 0, 'POF 板', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#14532D')
     ax.add_patch(patches.Rectangle((1029, -46), 90, 30, fc='#C4B5FD', ec='#5B21B6', lw=0.8, alpha=0.92))
-    ax.text(1074, -31, '電池盒', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#4C1D95')
+    ax.text(1074, -31, '電池', ha='center', va='center', fontsize=6.0, fontweight='bold', color='#4C1D95')
     # 2xØ4.0 mm vent/drain holes at Z=1,074 mm on payload bay shell
     ax.plot([1074, 1074], [76, -76], 'o', color='#DC2626', ms=4.2, zorder=6)
     # Engine bay annular PU-817 AB foam (5.00 L)
@@ -177,7 +183,7 @@ def make_02():
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
     add_title_and_scale(ax, 'SYS.4', '全箭內部配置縱剖面圖（V11）',
-                        '起飛 27.827 kg／乾重 12.527 kg | 配重 0.60 kg、雙飛控、新下隔板、傘艙 (Ø1.10 m 阻力傘+Ø2.32 m 主傘)、不密封酬載艙、發泡 AB 膠 18.10 L',
+                        '起飛 27.827 kg／乾重 12.527 kg （含配重 0.60 kg）| 雙飛控、新下隔板、傘艙 (Ø1.10 m 阻力傘+Ø2.32 m 主傘)、不密封酬載艙、發泡 AB 膠 18.10 L',
                         '比例 1:9 (實物等比)', 400, 50, -305)
     plt.tight_layout(rect=[0, 0.025, 1, 1])
     save(fig, '02_SYS4_內部配置圖.png')
@@ -452,83 +458,124 @@ def make_08():
     save(fig, '08_PAY5_光纖走線與應力釋放.png')
 
 
-# 9. SYS.23 識別標記（依規範 6.4.3 附圖：311 直排在每片尾翼前方的箭身上）
+# 塗裝：沿用渲染圖 assets/render/render_rocket.py 的 AC 版（隊長 2026-12-20 選定、12-27 指定圖 09 照渲染圖）
+PINK, NAVY, WHITE, INK = '#F5A1A0', '#14203D', '#F6F4F2', '#14203D'
+EMBLEM = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'render', '隊徽_圓形彩色_黑底.jpg')
+BAHN = r'C:\Windows\Fonts\bahnschrift.ttf'
+
+
+def draw_livery(ax, z0=0.0, z1=2872.0):
+    """側視投影：弧長 s = R·asin(y/R)，正面 s = 0 正對一片尾翼。"""
+    rgb = lambda c: np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)]) / 255
+    r = 77.0
+    zz, yy = np.meshgrid(np.arange(z0, z1, 0.8), np.arange(-r, r, 0.4))
+    h = 2872.0 - zz  # 距箭尾
+    img = np.empty(zz.shape + (4,))
+    img[...] = np.append(rgb(PINK), 1.0)
+    img[h < 980, :3] = rgb(WHITE)
+    img[(h >= 980) & (h < 1010), :3] = rgb(NAVY)
+    q = 2 * np.pi * r / 4
+    a = np.abs((r * np.arcsin(yy / r) + q / 2) % q - q / 2)
+    for top, thick, c in [(215, None, NAVY), (262, 28, PINK), (318, 36, NAVY), (352, 16, PINK)]:
+        edge = top - a * 1.7
+        img[(h <= edge) & ((h > edge - thick) if thick else True), :3] = rgb(c)
+    img[zz < 110, :3] = rgb(NAVY)
+    img[np.abs(yy) > np.where(zz < 179, 77 * (np.clip(zz, 0, 179) / 179) ** 0.75, 77), 3] = 0
+    ax.imshow(img, extent=(z0, z1, -r, r), origin='lower', interpolation='nearest', zorder=2)
+    ax.set_autoscale_on(False)
+    if z0 == 0:
+        z = np.linspace(0, 179, 60)
+        rr = 77 * (z / 179) ** 0.75
+        ax.plot(z, rr, z, -rr, color='#1E293B', lw=1.0, zorder=4)
+    b = max(z0, 179)
+    ax.plot([b, z1], [r, r], [b, z1], [-r, -r], color='#1E293B', lw=1.0, zorder=4)
+    for seam in (179, 612, 912, 1912):
+        if seam > z0:
+            ax.plot([seam, seam], [-r, r], color='#1E293B', lw=0.7, zorder=4)
+    for sg in (1, -1):
+        ax.add_patch(patches.Polygon([[2672, sg * 77], [2762, sg * 192], [2832, sg * 192], [2872, sg * 77]], fc='#3A3F48', ec='#0F172A', lw=1.0, zorder=3))
+    ax.add_patch(patches.Rectangle((2672, -1.6), 200, 3.2, fc='#6B7280', ec='#0F172A', lw=0.5, zorder=5))
+
+
+def draw_marks(ax):
+    ax.add_patch(patches.Ellipse((1044, 0), 166, 136, fc='#0B0B0B', ec='none', zorder=5))
+    if os.path.exists(EMBLEM):
+        im = plt.imread(EMBLEM)
+        ys, xs = np.nonzero(im.max(axis=2) > 60)  # 裁到剛好包住圖案的正方形
+        cy, cx = (ys.min() + ys.max()) // 2, (xs.min() + xs.max()) // 2
+        n = min(int(np.hypot(ys - cy, xs - cx).max() * 1.05), cy, cx, im.shape[0] - cy, im.shape[1] - cx)
+        pic = ax.imshow(np.rot90(im[cy - n:cy + n, cx - n:cx + n]), extent=(961, 1127, -68, 68), zorder=6,
+                        interpolation='antialiased')  # 圖頂朝鼻錐
+        pic.set_clip_path(patches.Ellipse((1044, 0), 166, 136, transform=ax.transData))
+    else:
+        ax.text(1044, 0, '隊徽', color='white', ha='center', va='center', fontsize=8, zorder=6)
+    w1 = real_text(ax, 'ROCAFA', 1414, 0, 61, color=WHITE, font=BAHN)
+    w2 = real_text(ax, 'RAPTOR', 2100, 0, 61, color=INK, font=BAHN)
+    for k, d in enumerate('311'):
+        real_text(ax, d, 2360 + k * 58, 0, 50, rot=90, color=INK)
+    return w1, w2
+
+
+# 9. SYS.23 識別標記（位置照渲染圖；311 依規範 6.4.3 附圖直排在每片尾翼前方的箭身上）
 def make_09():
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(16, 9.6), dpi=300, gridspec_kw={'height_ratios': [1.0, 1.35]})
-    z_nc = np.linspace(0, 179, 50)
-    r_nc = 77 * (z_nc / 179) ** 0.75
-    ax1.fill_between(z_nc, -r_nc, r_nc, color='#F97316', ec='#1E293B', lw=1.2)
-    ax1.add_patch(patches.Rectangle((179, -77), 2693, 154, fc='#FFFFFF', ec='#1E293B', lw=1.2))
-    for zb, w in [(612, 80), (1912, 80), (2672, 200)]:
-        ax1.add_patch(patches.Rectangle((zb, -77), w, 154, fc='#F97316', ec='#1E293B', lw=0.8, alpha=0.9))
-    for sg in (1, -1):
-        ax1.add_patch(patches.Polygon([[2672, sg * 77], [2762, sg * 192], [2832, sg * 192], [2872, sg * 77]], fc='#F97316', ec='#1E293B', lw=1.0))
-    ax1.axvline(612, color='#DC2626', ls='--', lw=1.2)
-    ax1.text(625, 215, '分離面 Z=612（暫定，1/7 定案；若改在鼻錐底部，鼻錐也要標）', color='#DC2626', ha='left', fontsize=8, fontweight='bold')
-    w_up = real_text(ax1, 'RAPTOR', 395, 30, 50)
-    real_text(ax1, '311', 395, -30, 50)
-    w_dn = real_text(ax1, 'RAPTOR 311', 1300, 0, 65)
-    for k, d in enumerate('311'):
-        real_text(ax1, d, 2505 + k * 58, 0, 50, rot=90)
-    draw_dim(ax1, 395 - w_up / 2, -55, 395 + w_up / 2, -55, f'上段兩行：字高 50 mm，長約 {w_up:.0f} mm', offset=-65)
-    draw_dim(ax1, 1300 - w_dn / 2, -32, 1300 + w_dn / 2, -32, f'下段：字高 65 mm，長約 {w_dn:.0f} mm', offset=-88)
     ax1.set_xlim(-60, 2990)
     ax1.set_ylim(-330, 290)
+    draw_livery(ax1)
+    w1, w2 = draw_marks(ax1)
+    ax1.set_aspect('equal')
+    draw_dim(ax1, 961, -70, 1127, -70, '隊徽 Ø166 mm', offset=-50)
+    draw_dim(ax1, 1414 - w1 / 2, -32, 1414 + w1 / 2, -32, f'ROCAFA 字高 61 mm，長約 {w1:.0f} mm', offset=-88)
+    draw_dim(ax1, 2100 - w2 / 2, -32, 2100 + w2 / 2, -32, f'RAPTOR 字高 61 mm，長約 {w2:.0f} mm', offset=-88)
+    ax1.annotate('隊伍編號 311（只放這裡，4 片尾翼前方各一組）', xy=(2418, 77), xytext=(2300, 215), ha='center', fontsize=8.5,
+                 fontweight='bold', color='#B91C1C', arrowprops=dict(arrowstyle='->', color='#B91C1C'))
     ax1.set_ylabel('徑向 R (mm)')
     ax1.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax1, 'SYS.23 (A)', '全箭識別標記配置（提案，結構組 1/7 定案）',
-                        '規範 6.4.1：隊名與編號在每個可分離段都要重複標示（分離面前後各一組）', '比例 1:9 (實物等比)', 400, 50, -285)
+    add_title_and_scale(ax1, 'SYS.23 (A)', '全箭識別標記配置（照渲染圖）',
+                        '酬載段：隊徽＋ROCAFA | 發動機段：RAPTOR | 尾翼前方箭身：311', '比例 1:9 (實物等比)', 400, 50, -285)
 
-    # (B) 尾翼前方箭身：正對一片尾翼看，鼻錐在左，豎立時由上往下讀 3、1、1
-    ax2.add_patch(patches.Rectangle((2380, -77), 292, 154, fc='#FFFFFF', ec='#1E293B', lw=1.3))
-    ax2.add_patch(patches.Rectangle((2672, -77), 200, 154, fc='#F97316', ec='#1E293B', lw=1.0, alpha=0.9))
-    for sg in (1, -1):
-        ax2.add_patch(patches.Polygon([[2672, sg * 77], [2762, sg * 192], [2832, sg * 192], [2872, sg * 77]], fc='#F97316', ec='#1E293B', lw=1.1))
-    ax2.add_patch(patches.Rectangle((2672, -1.6), 200, 3.2, fc='#334155', ec='#0F172A', lw=0.8))
-    ax2.text(2772, 12, '正對的尾翼（側緣）', ha='center', fontsize=8, fontweight='bold', color='#0F172A')
-    w3 = 0
-    for k, d in enumerate('311'):
-        w3 = max(w3, real_text(ax2, d, 2505 + k * 58, 0, 50, rot=90))
-    draw_dim(ax2, 2480, -w3 / 2, 2530, -w3 / 2, '每字高 50 mm', offset=-75, fontsize=8)
-    draw_dim(ax2, 2480, w3 / 2, 2646, w3 / 2, '三字含 8 mm 間隔 166 mm', offset=80, fontsize=8)
-    draw_dim(ax2, 2646, -w3 / 2, 2672, -w3 / 2, '26', offset=-75, fontsize=8)
-    ax2.annotate('', xy=(2392, 0), xytext=(2452, 0), arrowprops=dict(arrowstyle='->', color='#1D4ED8', lw=1.6))
-    ax2.text(2424, 10, '鼻錐（豎立時朝上）', ha='center', fontsize=8, color='#1D4ED8', fontweight='bold')
-    ax2.text(2895, 60, '規範 6.4.3 與附圖：\n每片尾翼前方的箭身標 311，\n由前到後直排，字頂朝鼻錐，\n4 片尾翼共 4 組，每 90° 一組。\n\n字高 >= 50 mm、筆劃 >= 8 mm，\n黑字白底。', fontsize=9, color='#B91C1C', fontweight='bold', va='center')
-    ax2.set_xlim(2300, 3110)
-    ax2.set_ylim(-215, 215)
+    # (B) 正對一片尾翼看，鼻錐在左，豎立時由上往下讀 3、1、1
+    ax2.set_xlim(1860, 3040)
+    ax2.set_ylim(-230, 225)
+    draw_livery(ax2, 1862.0)
+    draw_marks(ax2)
+    ax2.set_xlim(1860, 3040)
+    ax2.set_ylim(-230, 225)
+    ax2.set_aspect('equal')
+    draw_dim(ax2, 2335, -20, 2385, -20, '每字高 50 mm', offset=-85, fontsize=8)
+    draw_dim(ax2, 2335, 20, 2501, 20, '三字含 8 mm 間隔 166 mm', offset=80, fontsize=8)
+    draw_dim(ax2, 2501, -20, 2672, -20, '距翼根前緣 171 mm', offset=-85, fontsize=8)
+    ax2.annotate('', xy=(1880, 112), xytext=(1980, 112), arrowprops=dict(arrowstyle='->', color='#1D4ED8', lw=1.6))
+    ax2.text(1990, 112, '鼻錐（豎立時朝上）', va='center', fontsize=8.5, color='#1D4ED8', fontweight='bold')
+    ax2.text(1885, 175, '規範 6.4.3 與附圖：每片尾翼前方的箭身標 311，由前到後直排，字頂朝鼻錐，每 90° 一組；字高 >= 50 mm、筆劃 >= 8 mm。',
+             fontsize=8.5, color='#B91C1C', fontweight='bold', va='center')
     ax2.set_xlabel('軸向座標 Z (mm)')
     ax2.set_ylabel('橫向 (mm)')
     ax2.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax2, 'SYS.23 (B)', '尾翼前方箭身的隊伍編號 311（正對尾翼看）', '', '比例 1:3 (實物等比)', 100, 2335, -195)
+    add_title_and_scale(ax2, 'SYS.23 (B)', '發動機段標記（正對一片尾翼看）', '', '比例 1:3 (實物等比)', 100, 1910, -200)
     plt.tight_layout(rect=[0, 0.025, 1, 1])
     save(fig, '09_SYS23_識別標記.png')
 
 
-# 10. STR.10 塗裝規劃 (True Scale ~1:9)
+# 10. STR.10 塗裝規劃（照渲染圖）
 def make_10():
     fig, ax = plt.subplots(figsize=(16, 4.8), dpi=300)
-    z_nc = np.linspace(0, 179, 50)
-    r_nc = 77 * (z_nc / 179) ** 0.75
-    ax.fill_between(z_nc, -r_nc, r_nc, color='#F97316', ec='#1E293B', lw=1.3)
-    ax.add_patch(patches.Rectangle((179, -77), 2693, 154, fc='#FFFFFF', ec='#1E293B', lw=1.3))
-    for zb, w in [(612, 80), (1912, 80), (2672, 200)]:
-        ax.add_patch(patches.Rectangle((zb, -77), w, 154, fc='#F97316', ec='#1E293B', lw=0.9, alpha=0.9))
-    ax.add_patch(patches.Polygon([[2672, 77], [2762, 192], [2832, 192], [2872, 77]], fc='#F97316', ec='#1E293B', lw=1.1))
-    ax.add_patch(patches.Polygon([[2672, -77], [2762, -192], [2832, -192], [2872, -77]], fc='#F97316', ec='#1E293B', lw=1.1))
-    ax.text(1300, 0, '主色：高反光純白（耐候聚氨酯漆，降日照吸熱）', ha='center', va='center', fontsize=9, fontweight='bold')
-    ax.text(90, 145, '鼻錐：螢光橘紅', ha='center', fontsize=8, color='#C2410C', fontweight='bold')
-    ax.text(2772, 230, '尾翼：螢光橘紅（海面高對比）', ha='center', fontsize=8, color='#C2410C', fontweight='bold')
-    ax.text(1600, -250, '合規檢查：嚴禁藍、綠、棕、迷彩（避免與海洋/山林混淆）；主/阻力傘傘布同步採高對比橘/紅/白配色',
-            ha='center', fontsize=8.5, bbox=dict(boxstyle='round', fc='#FEF3C7', ec='#D97706'))
     ax.set_xlim(-80, 2990)
     ax.set_ylim(-350, 340)
+    draw_livery(ax)
+    draw_marks(ax)
+    ax.set_aspect('equal')
+    for z, x, t in [(55, 90, '鼻錐尖：深藍'), (700, 700, '箭身前段：ROCAFA 粉（#F5A1A0）'), (1877, 1720, '深藍色環'),
+                    (2010, 2140, '發動機段：白（#F6F4F2）'), (2600, 2560, '箭尾尖羽：粉、深藍、白')]:
+        ax.annotate(t, xy=(z, 60 if z < 100 else 77), xytext=(x, 190 if z != 1877 else 130), ha='center', fontsize=8.5, fontweight='bold', color='#1E293B',
+                    arrowprops=dict(arrowstyle='->', color='#1E293B'))
+    ax.text(2797, 215, '尾翼：碳纖原色', ha='center', fontsize=8.5, color='#1E293B', fontweight='bold')
+    ax.text(1650, -250, '規範 6.4.4 主色應為淺色調：粉與白符合。規範 6.4.5 強烈不建議任何藍色：深藍只用在鼻錐尖、色環與箭尾，可改成黑或深灰，待定。',
+            ha='center', fontsize=8.5, bbox=dict(boxstyle='round', fc='#FEF3C7', ec='#D97706'))
     ax.set_xlabel('軸向座標 Z (mm)')
     ax.set_ylabel('徑向 R (mm)')
     ax.grid(True, ls=':', alpha=0.4)
-    add_title_and_scale(ax, 'STR.10', '全箭塗裝與高可視識別配色規劃圖',
-                        '白底＋螢光橘紅識別帶（符合規範禁藍/綠/棕/迷彩要求）',
-                        '比例 1:9 (實物等比)', 400, 50, -300)
+    add_title_and_scale(ax, 'STR.10', '全箭塗裝規劃圖（照渲染圖）', '粉白雙色＋箭尾尖羽', '比例 1:9 (實物等比)', 400, 50, -300)
     plt.tight_layout(rect=[0, 0.025, 1, 1])
     save(fig, '10_STR10_塗裝規劃.png')
 
